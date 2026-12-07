@@ -9,11 +9,16 @@
   window.scrollTo(0, 0);
   window.addEventListener('load', () => window.scrollTo(0, 0));
 
-  // Smooth scroll for in-page links without appending #hash to the URL
+  // Smooth scroll for in-page links positioned accurately below sticky header without #hash
+  const mobileDrawer = document.getElementById('mobile-drawer');
   document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
     anchor.addEventListener('click', (e) => {
       const id = anchor.getAttribute('href');
       if (!id || id === '#') return;
+      if (mobileDrawer && mobileDrawer.classList.contains('open')) {
+        mobileDrawer.classList.remove('open');
+        mobileDrawer.setAttribute('aria-hidden', 'true');
+      }
       if (id === '#top') {
         e.preventDefault();
         window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -22,7 +27,10 @@
       const target = document.querySelector(id);
       if (target) {
         e.preventDefault();
-        target.scrollIntoView({ behavior: 'smooth' });
+        const headerEl = document.querySelector('.site-header');
+        const headerHeight = headerEl ? headerEl.getBoundingClientRect().height : 68;
+        const targetTop = target.getBoundingClientRect().top + window.scrollY - headerHeight;
+        window.scrollTo({ top: Math.max(0, targetTop), behavior: 'smooth' });
       }
     });
   });
@@ -52,16 +60,9 @@
 
   // Mobile Menu
   const mobileBtn = document.getElementById('mobile-menu-btn');
-  const mobileDrawer = document.getElementById('mobile-drawer');
   mobileBtn?.addEventListener('click', () => {
     const open = mobileDrawer.classList.toggle('open');
     mobileDrawer.setAttribute('aria-hidden', String(!open));
-  });
-  mobileDrawer?.querySelectorAll('a').forEach((link) => {
-    link.addEventListener('click', () => {
-      mobileDrawer.classList.remove('open');
-      mobileDrawer.setAttribute('aria-hidden', 'true');
-    });
   });
 
   // Print CV

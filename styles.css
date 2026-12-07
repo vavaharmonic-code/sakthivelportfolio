@@ -57,6 +57,7 @@ body {
   padding: 5.5rem 0 6.5rem;
   position: relative;
   background: var(--bg);
+  scroll-margin-top: 68px;
 }
 
 .section-tinted {
@@ -444,6 +445,10 @@ body {
   display: none;
 }
 
+.nowrap {
+  white-space: nowrap;
+}
+
 .portrait-caption-outside {
   margin-top: 1.25rem;
   transform: translateZ(24px);
@@ -457,12 +462,20 @@ body {
   color: var(--text);
 }
 
-.portrait-caption-outside span {
+.portrait-caption-outside .portrait-role {
   display: block;
   margin-top: 0.2rem;
-  font-size: 0.92rem;
+  font-size: clamp(0.78rem, 3.3vw, 0.92rem);
   font-weight: 500;
   color: var(--accent);
+}
+
+.portrait-caption-outside .portrait-edu {
+  display: block;
+  margin-top: 0.2rem;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--text-muted);
 }
 
 /* 3D Tilt Base (No Shadows, No Borders) */
@@ -700,6 +713,7 @@ body {
   display: flex;
   flex-direction: column;
   justify-content: center;
+  background: var(--surface) !important;
 }
 
 .cv-meta-row {
@@ -1136,6 +1150,14 @@ body {
 }
 
 @media (max-width: 680px) {
+  .section {
+    padding: 3.25rem 0 4.25rem;
+  }
+
+  .hero {
+    padding: 2.75rem 0 3.75rem;
+  }
+
   .nav-links {
     display: none;
   }
