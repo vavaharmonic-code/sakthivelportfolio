@@ -171,19 +171,32 @@
     if (e.key === 'Escape') closeAllModals();
   });
 
-  // Download / QR Modal
+  // Download / Install Modal
   const dlModal = document.getElementById('download-modal');
   const dlTitle = document.getElementById('dl-title');
   const dlQr = document.getElementById('dl-qr');
+  const dlDeviceTip = document.getElementById('dl-device-tip');
   const dlNotes = document.getElementById('dl-notes');
   const dlOpenLink = document.getElementById('dl-open-link');
   const dlCopyBtn = document.getElementById('dl-copy-btn');
   let activeUrl = '';
 
+  function getDeviceInstallTip() {
+    const ua = navigator.userAgent || '';
+    if (/iPhone|iPad|iPod/i.test(ua)) {
+      return 'On iPhone/iPad: open the app in Safari, tap Share ↑, then tap "Add to Home Screen".';
+    }
+    if (/Android/i.test(ua)) {
+      return 'On Android: tap "Open & Install ↗" below, then tap the app\'s Install button or Chrome menu ⋮ → "Install app".';
+    }
+    return 'On Desktop Chrome/Edge: click "Open & Install ↗" and click the install icon in the address bar, or scan the QR code for mobile.';
+  }
+
   document.querySelectorAll('[data-download-url]').forEach((btn) => {
     btn.addEventListener('click', () => {
       activeUrl = btn.dataset.downloadUrl;
       dlTitle.textContent = btn.dataset.downloadTitle;
+      if (dlDeviceTip) dlDeviceTip.textContent = getDeviceInstallTip();
       dlNotes.textContent = btn.dataset.downloadNotes;
       dlOpenLink.href = activeUrl;
       dlQr.src = `https://api.qrserver.com/v1/create-qr-code/?size=176x176&data=${encodeURIComponent(activeUrl)}`;
