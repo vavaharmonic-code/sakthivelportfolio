@@ -509,7 +509,7 @@ main {
 .app-card {
   background: var(--surface-card);
   border: none;
-  border-radius: 10px;
+  border-radius: 18px;
   overflow: hidden;
   display: flex;
   flex-direction: column;
@@ -519,6 +519,7 @@ main {
   position: relative;
   aspect-ratio: 16 / 10.5;
   background: #0F172A;
+  border-radius: 18px 18px 0 0;
   overflow: hidden;
   transform: translateZ(14px);
 }
