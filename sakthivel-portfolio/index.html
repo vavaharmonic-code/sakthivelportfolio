@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sakthivel G — Senior Graphic Designer / App Developer</title>
+  <meta name="description" content="Portfolio of Sakthivel G — Visual Specialist, Graphic Designer, and creator of Sithirai Tamil Calendar, Kathai Ulagam, and Tamil Isai Mazhai." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Tamil:wght@400;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#apps">Apps</a>
+        <a href="#design">Design Work</a>
+        <a href="#experience">Experience</a>
+        <a href="#contact">Contact</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button id="theme-toggle" class="icon-btn" type="button" title="Switch Light / Dark" aria-label="Switch theme">
+          <svg class="sun-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32 1.41-1.41"></path>
+          </svg>
+          <svg class="moon-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+        <button id="print-cv-btn" class="btn btn-outline btn-sm" type="button">Print CV</button>
+        <button id="mobile-menu-btn" class="icon-btn mobile-only" type="button" aria-label="Menu">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="4" y1="7" x2="20" y2="7"></line>
+            <line x1="4" y1="12" x2="20" y2="12"></line>
+            <line x1="4" y1="17" x2="20" y2="17"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div id="mobile-drawer" class="mobile-drawer" aria-hidden="true">
+    <a href="#apps">Apps</a>
+    <a href="#design">Design Work</a>
+    <a href="#experience">Experience</a>
+    <a href="#contact">Contact</a>
+  </div>
+
+  <main id="top">
+    <!-- HERO -->
+    <section class="hero section sheet sheet-1">
+      <div class="container hero-grid">
+        <div class="hero-copy reveal">
+          <p class="eyebrow">Senior Graphic Designer / App Developer</p>
+          <h1 class="hero-title">Sakthivel G</h1>
+          <p class="hero-subtitle">
+            19+ years designing clear brand identities, leadership presentations, and web applications across India and Global.
+          </p>
+
+          <div class="hero-cta">
+            <a href="#apps" class="btn btn-primary">Explore My Apps</a>
+            <a href="#contact" class="btn btn-outline">Contact Me</a>
+          </div>
+
+          <div class="hero-stats">
+            <div>
+              <strong>19+ Years</strong>
+              <span>Design Experience</span>
+            </div>
+            <div>
+              <strong>3 Live Apps</strong>
+              <span>Web &amp; Mobile PWA</span>
+            </div>
+            <div>
+              <strong>Karaikal</strong>
+              <span>India · Remote</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- CIRCULAR 3D PORTRAIT + OUTSIDE CAPTION -->
+        <div class="hero-portrait-wrap reveal">
+          <figure class="portrait-3d-frame" data-tilt data-tilt-max="8">
+            <div class="portrait-circle-wrap">
+              <div class="portrait-ring-bg" aria-hidden="true"></div>
+              <div class="portrait-circle">
+                <img
+                  id="profile-photo"
+                  src="https://lh3.googleusercontent.com/d/15c2iDC_sGV_N2TOhoI9thnrax-JOt3el=w1000"
+                  data-fallback-1="https://drive.google.com/thumbnail?id=15c2iDC_sGV_N2TOhoI9thnrax-JOt3el&sz=w1000"
+                  data-fallback-2="assets/profile.jpg"
+                  alt="Sakthivel G — Senior Graphic Designer / App Developer"
+                />
+                <div id="avatar-fallback" class="avatar-fallback" hidden>SG</div>
+              </div>
+            </div>
+            <figcaption class="portrait-caption-outside">
+              <strong>Sakthivel G</strong>
+              <span>Senior Graphic Designer / App Developer</span>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 1: MY APPS (3D SHOWCASE) -->
+    <section id="apps" class="section section-tinted sheet sheet-2">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow">Developed Applications</p>
+          <h2>My Live Apps &amp; Downloads</h2>
+          <p>Click any screenshot to enlarge, open the live app in your browser, or scan the QR code to install on your phone.</p>
+        </div>
+
+        <div class="apps-grid">
+          <!-- APP 1: SITHIRAI TAMIL CALENDAR -->
+          <article class="app-card" data-tilt data-tilt-max="6">
+            <div class="app-shot-wrap">
+              <img
+                src="assets/screenshots/sithirai-tamil-calendar.png"
+                alt="Sithirai Tamil Calendar app screenshot"
+                loading="lazy"
+              />
+              <button
+                type="button"
+                class="shot-zoom-btn"
+                data-lightbox-img="assets/screenshots/sithirai-tamil-calendar.png"
+                data-lightbox-title="சித்திரை தமிழ் நாட்காட்டி (Sithirai Tamil Calendar)"
+                aria-label="Zoom Sithirai Tamil Calendar screenshot"
+              >
+                Zoom
+              </button>
+            </div>
+            <div class="app-body">
+              <div class="app-meta-row">
+                <span>Panchangam &amp; Rasi</span>
+                <span>Web · PWA</span>
+              </div>
+              <h3>சித்திரை தமிழ் நாட்காட்டி</h3>
+              <p class="app-en-name">Sithirai Tamil Calendar 2026</p>
+              <p class="app-desc">
+                Bilingual Tamil calendar with live Nalla Neram countdown, daily Panchangam, 12-Rasi Palan, Jathagam tools, voice readout, and PDF/PNG export.
+              </p>
+              <div class="app-links">
+                <a href="https://sithiraitamilcalendar.ai.studio/" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">
+                  View in Browser ↗
+                </a>
+                <button
+                  type="button"
+                  class="btn btn-outline btn-sm"
+                  data-download-url="https://sithiraitamilcalendar.ai.studio/"
+                  data-download-title="சித்திரை தமிழ் நாட்காட்டி (Sithirai Tamil Calendar)"
+                  data-download-notes="Tap 'முகப்புத் திரையில் சேர்' (Add to Home Screen) inside the app, or scan the QR code below."
+                >
+                  Download / QR
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- APP 2: KATHAI ULAGAM -->
+          <article class="app-card" data-tilt data-tilt-max="6">
+            <div class="app-shot-wrap">
+              <img
+                src="assets/screenshots/kathai-ulagam.png"
+                alt="Kathai Ulagam Tamil story app screenshot"
+                loading="lazy"
+              />
+              <button
+                type="button"
+                class="shot-zoom-btn"
+                data-lightbox-img="assets/screenshots/kathai-ulagam.png"
+                data-lightbox-title="கதை உலகம் (Kathai Ulagam)"
+                aria-label="Zoom Kathai Ulagam screenshot"
+              >
+                Zoom
+              </button>
+            </div>
+            <div class="app-body">
+              <div class="app-meta-row">
+                <span>Tamil Stories</span>
+                <span>Installable PWA</span>
+              </div>
+              <h3>கதை உலகம்</h3>
+              <p class="app-en-name">Kathai Ulagam — Story Reader</p>
+              <p class="app-desc">
+                Digital Tamil reading platform with 27+ original short stories, serials, and novels across 10 genres with custom cover art and dark mode.
+              </p>
+              <div class="app-links">
+                <a href="https://kathaiulagam.vercel.app/" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">
+                  View in Browser ↗
+                </a>
+                <button
+                  type="button"
+                  class="btn btn-outline btn-sm"
+                  data-download-url="https://kathaiulagam.vercel.app/"
+                  data-download-title="கதை உலகம் (Kathai Ulagam)"
+                  data-download-notes="Use the Install button in the top bar of the app or scan the QR code to add it to your mobile home screen."
+                >
+                  Download / QR
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- APP 3: TAMIL ISAI MAZHAI -->
+          <article class="app-card" data-tilt data-tilt-max="6">
+            <div class="app-shot-wrap">
+              <img
+                src="assets/screenshots/tamil-isai-mazhai.jpg"
+                alt="Tamil Isai Mazhai music app screenshot"
+                loading="lazy"
+              />
+              <button
+                type="button"
+                class="shot-zoom-btn"
+                data-lightbox-img="assets/screenshots/tamil-isai-mazhai.jpg"
+                data-lightbox-title="தமிழ் இசை மழை (Tamil Isai Mazhai)"
+                aria-label="Zoom Tamil Isai Mazhai screenshot"
+              >
+                Zoom
+              </button>
+            </div>
+            <div class="app-body">
+              <div class="app-meta-row">
+                <span>Tamil Music · 698 Songs</span>
+                <span>Installable App</span>
+              </div>
+              <h3>தமிழ் இசை மழை</h3>
+              <p class="app-en-name">Tamil Isai Mazhai</p>
+              <p class="app-desc">
+                Tamil music player featuring 698+ tracks across New, Old, Classic, and Devotional collections with favorites, playback speed, and built-in app install.
+              </p>
+              <div class="app-links">
+                <a href="https://tamilisaimazhai.vercel.app/" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">
+                  View in Browser ↗
+                </a>
+                <button
+                  type="button"
+                  class="btn btn-outline btn-sm"
+                  data-download-url="https://tamilisaimazhai.vercel.app/"
+                  data-download-title="தமிழ் இசை மழை (Tamil Isai Mazhai)"
+                  data-download-notes="Tap the green download button at the top of the app or scan the QR code to install on your device."
+                >
+                  Download / QR
+                </button>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: GRAPHIC DESIGN PORTFOLIO -->
+    <section id="design" class="section sheet sheet-3">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow">Commercial Portfolio</p>
+          <h2>Graphic &amp; Brand Design Work</h2>
+          <p>Selected print, branding, and corporate presentation projects delivered across India and Singapore.</p>
+        </div>
+
+        <div class="filter-bar reveal" role="tablist" aria-label="Filter design categories">
+          <button class="filter-chip active" type="button" data-filter="all">All</button>
+          <button class="filter-chip" type="button" data-filter="logos">Logos</button>
+          <button class="filter-chip" type="button" data-filter="flyers">Flyers</button>
+          <button class="filter-chip" type="button" data-filter="brochures">Brochures</button>
+          <button class="filter-chip" type="button" data-filter="banners">Banners</button>
+          <button class="filter-chip" type="button" data-filter="ads">Paper Ads &amp; Posters</button>
+        </div>
+
+        <div class="design-grid">
+          <article class="design-card reveal" data-category="logos" data-tilt data-tilt-max="4">
+            <span class="design-cat">Logos</span>
+            <h3>Brand Identity &amp; Marks</h3>
+            <p>AEZ Supplies, Ciela Recca, CSE, The Learning Umbrella, Slip Medic, Clean Medic, Sona Mina Theatres, Power Shine.</p>
+          </article>
+
+          <article class="design-card reveal" data-category="flyers" data-tilt data-tilt-max="4">
+            <span class="design-cat">Digital &amp; Print Flyers</span>
+            <h3>Solar &amp; Product Campaigns</h3>
+            <p>Evolve India Group, SMA, Zeversolar, LG Solar, Trina Solar, Lanson Toyota, and Renewable Energy India Expo promos.</p>
+          </article>
+
+          <article class="design-card reveal" data-category="brochures" data-tilt data-tilt-max="4">
+            <span class="design-cat">Brochures</span>
+            <h3>Corporate &amp; Product Catalogs</h3>
+            <p>Virtus Academy, AddCom Solution Pte Ltd, M&amp;M Hydraulic Power, De Xin Low-E Glass, Kundan Cab, Face Hut Pte Ltd, Happyzza.</p>
+          </article>
+
+          <article class="design-card reveal" data-category="banners" data-tilt data-tilt-max="4">
+            <span class="design-cat">Exhibition Banners</span>
+            <h3>Kiosks &amp; Trade Show Displays</h3>
+            <p>HCL Touchpoint Kiosk, Revlon, Hydromagx, Tradelink Services (Hutchinson &amp; Tollok), Quota CNC &amp; Slot Machines.</p>
+          </article>
+
+          <article class="design-card reveal" data-category="ads" data-tilt data-tilt-max="4">
+            <span class="design-cat">Paper Ads &amp; Posters</span>
+            <h3>Print &amp; Public Campaigns</h3>
+            <p>Western Union (My WU), Health Promotion Board (Singapore), Palm Riviera, Aspire Hub Education, Kitamura Machinery.</p>
+          </article>
+
+          <article class="design-card reveal" data-category="logos flyers brochures" data-tilt data-tilt-max="4">
+            <span class="design-cat">Presentations</span>
+            <h3>Executive Decks &amp; Infographics</h3>
+            <p>Leadership presentations, custom icon libraries, master templates, and character illustrations for Prezent Ai &amp; DHL.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: EXPERIENCE & CV -->
+    <section id="experience" class="section section-tinted sheet sheet-4">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow">Curriculum Vitae</p>
+          <h2>Experience &amp; Background</h2>
+        </div>
+
+        <div class="cv-grid">
+          <div class="cv-timeline reveal">
+            <div class="job">
+              <span class="job-date">Oct 2023 – Dec 2026</span>
+              <h3>Prezent Ai</h3>
+            </div>
+            <div class="job">
+              <span class="job-date">Aug 2021 – Sep 2023</span>
+              <h3>Tag India Pvt Ltd</h3>
+            </div>
+            <div class="job">
+              <span class="job-date">Jan 2019 – Aug 2021</span>
+              <h3>RR Donnelley</h3>
+            </div>
+            <div class="job">
+              <span class="job-date">Mar 2016 – Dec 2018</span>
+              <h3>Freelancer</h3>
+              <p>Fitjee, Evolve Solar India, Flowq Automation, MBM Engineering</p>
+            </div>
+            <div class="job">
+              <span class="job-date">Oct 2014 – Feb 2016</span>
+              <h3>Williamslea Tag</h3>
+            </div>
+            <div class="job">
+              <span class="job-date">Feb 2012 – Jul 2014</span>
+              <h3>Pioneer Multilingual Pte - (Singapore)</h3>
+            </div>
+            <div class="job">
+              <span class="job-date">Jan 2009 – 2012</span>
+              <h3>RR Donnelley</h3>
+            </div>
+            <div class="job">
+              <span class="job-date">Jan 2007 – 2009</span>
+              <h3>RR Donnelley</h3>
+            </div>
+          </div>
+
+          <aside class="cv-aside reveal">
+            <div class="aside-card">
+              <h3>Skills Summary</h3>
+              <ul>
+                <li>Communicate conceptual ideas, detailed design, and design rationale verbally and visually.</li>
+                <li>Design screen layouts, color palettes, typography, UI elements, and custom icons.</li>
+                <li>Build high-end presentations for top-level leadership.</li>
+                <li>Collaborate with Art Directors and Senior Visualizers on client interaction solutions.</li>
+              </ul>
+            </div>
+
+            <div class="aside-card">
+              <h3>Tools</h3>
+              <p class="simple-list">Adobe&nbsp;Creative&nbsp;Suite · Figma · PowerPoint&nbsp;360 · Claude · Google&nbsp;AI&nbsp;Studio · Antigravity</p>
+            </div>
+
+            <div class="aside-card">
+              <h3>Education</h3>
+              <p><strong>B.Com (2006)</strong> — Annamalai University, Chidambaram</p>
+              <p><strong>HDSE (1999)</strong> — Aptech Education, Karaikudi</p>
+            </div>
+
+            <div class="aside-card two-col">
+              <div>
+                <h3>Languages</h3>
+                <p>Tamil, English</p>
+              </div>
+              <div>
+                <h3>Hobby</h3>
+                <p>Photography</p>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: CONTACT -->
+    <section id="contact" class="section sheet sheet-5">
+      <div class="container">
+        <div class="contact-card reveal">
+          <div>
+            <p class="eyebrow">Contact</p>
+            <h2>Let's Work Together</h2>
+            <p class="contact-lead">Available for visual design, brand identity, executive presentations, and web app design.</p>
+
+            <div class="contact-list">
+              <div>
+                <span>Email</span>
+                <a href="mailto:gsakthideisnger@gmail.com">gsakthideisnger@gmail.com</a>
+              </div>
+              <div>
+                <span>Phone</span>
+                <div>
+                  <a href="tel:+918939285768">+91 89392 85768</a> /
+                  <a href="tel:+919884095281">+91 98840 95281</a>
+                </div>
+              </div>
+              <div>
+                <span>Address</span>
+                <p>No-38, Manmadhan Street, Near Rengamaravadi, Rayanpalayam, Karaikal-609609, Puducherry Dist, India</p>
+              </div>
+            </div>
+          </div>
+
+          <form id="contact-form" class="contact-form">
+            <label>
+              <span>Your Name</span>
+              <input type="text" name="name" placeholder="Name" required />
+            </label>
+            <label>
+              <span>Subject</span>
+              <input type="text" name="topic" placeholder="Design project / App / Role" required />
+            </label>
+            <label>
+              <span>Message</span>
+              <textarea name="message" rows="4" placeholder="Write your message..." required></textarea>
+            </label>
+            <button type="submit" class="btn btn-primary">Send Email ↗</button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>© <span id="year"></span> Sakthivel G · Karaikal, India</p>
+      <div class="footer-links">
+        <a href="https://sithiraitamilcalendar.ai.studio/" target="_blank" rel="noopener noreferrer">Sithirai Calendar</a>
+        <a href="https://kathaiulagam.vercel.app/" target="_blank" rel="noopener noreferrer">Kathai Ulagam</a>
+        <a href="https://tamilisaimazhai.vercel.app/" target="_blank" rel="noopener noreferrer">Tamil Isai Mazhai</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- DOWNLOAD / QR MODAL -->
+  <div id="download-modal" class="modal" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="modal-backdrop" data-close-modal></div>
+    <div class="modal-dialog modal-sm">
+      <button class="modal-close" type="button" data-close-modal aria-label="Close">✕</button>
+      <p class="eyebrow">Open or Install on Mobile</p>
+      <h3 id="dl-title">App</h3>
+      <div class="qr-box">
+        <img id="dl-qr" src="" alt="QR Code" width="176" height="176" />
+        <p>Scan with your phone camera</p>
+      </div>
+      <p id="dl-notes" class="dl-notes"></p>
+      <div class="modal-actions">
+        <a id="dl-open-link" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">Open App ↗</a>
+        <button id="dl-copy-btn" type="button" class="btn btn-outline btn-sm">Copy Link</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- SCREENSHOT LIGHTBOX -->
+  <div id="lightbox-modal" class="modal" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="modal-backdrop" data-close-modal></div>
+    <div class="modal-dialog modal-lightbox">
+      <button class="modal-close" type="button" data-close-modal aria-label="Close">✕</button>
+      <img id="lb-img" src="" alt="App Screenshot" />
+      <p id="lb-caption"></p>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="script.js"></script>
+</body>
+</html>
