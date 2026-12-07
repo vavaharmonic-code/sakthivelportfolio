@@ -439,7 +439,7 @@ main {
   height: 100%;
   object-fit: cover;
   object-position: center center;
-  transform: scale(1.14);
+  transform: translateY(-9px) scale(1.14);
   transform-origin: center 55%;
   display: block;
 }
