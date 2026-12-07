@@ -122,7 +122,8 @@ body {
 .sheet-2 { z-index: 2; }
 .sheet-3 { z-index: 3; }
 .sheet-4 { z-index: 4; }
-.sheet-5 { z-index: 5; padding-bottom: 5rem; }
+.sheet-5 { z-index: 5; }
+.sheet-6 { z-index: 6; padding-bottom: 5rem; }
 
 @media (min-width: 981px) and (min-height: 700px) {
   .sheet-1 {
@@ -732,6 +733,108 @@ body {
   gap: 1rem;
 }
 
+/* FREELANCE TARIFF */
+.tariff-block {
+  margin-bottom: 2.4rem;
+}
+
+.tariff-heading {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  color: var(--accent);
+  margin: 0 0 0.85rem;
+}
+
+.tariff-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.tariff-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--surface);
+  text-align: left;
+}
+
+.tariff-table thead th {
+  background: #163A8A;
+  color: #FFFFFF;
+  font-size: 0.85rem;
+  font-weight: 600;
+  padding: 0.9rem 1.1rem;
+  white-space: nowrap;
+}
+
+.tariff-table tbody tr:nth-child(even) {
+  background: #F4F8FE;
+}
+
+[data-theme="dark"] .tariff-table tbody tr:nth-child(even) {
+  background: #1A2B4C;
+}
+
+.tariff-table td {
+  padding: 1rem 1.1rem;
+  vertical-align: top;
+  font-size: 0.89rem;
+  color: var(--text);
+}
+
+.tariff-table td strong {
+  display: block;
+  font-size: 0.96rem;
+  margin-bottom: 0.2rem;
+}
+
+.tariff-table td span {
+  display: block;
+  font-size: 0.84rem;
+  color: var(--text-muted);
+  max-width: 54ch;
+}
+
+.tariff-table .rate-cell {
+  font-weight: 700;
+  color: var(--accent);
+  white-space: nowrap;
+}
+
+.tariff-terms {
+  background: var(--surface);
+  padding: 1.65rem 1.85rem;
+}
+
+.tariff-terms h3 {
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  color: var(--accent);
+  margin: 0 0 0.85rem;
+}
+
+.tariff-terms ul {
+  margin: 0 0 1.35rem;
+  padding-left: 1.15rem;
+  display: grid;
+  gap: 0.55rem;
+  font-size: 0.89rem;
+  color: var(--text-muted);
+}
+
+.tariff-terms li strong {
+  color: var(--text);
+}
+
+.tariff-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.7rem;
+}
+
+.tariff-actions .btn-outline {
+  background: var(--surface-card);
+}
+
 /* CONTACT */
 .contact-card {
   display: grid;
@@ -739,8 +842,13 @@ body {
   gap: 2.5rem;
   padding: 2.4rem;
   border-radius: 0;
-  background: var(--surface);
+  background: var(--surface-card);
+  color: var(--text);
   border: none;
+}
+
+.contact-card .eyebrow {
+  color: var(--warm);
 }
 
 .contact-card h2 {
@@ -750,9 +858,14 @@ body {
   letter-spacing: -0.02em;
 }
 
-.contact-lead {
+.contact-card .contact-lead {
   color: var(--text-muted);
   margin: 0 0 1.5rem;
+}
+
+.contact-card .contact-form input,
+.contact-card .contact-form textarea {
+  background: var(--surface);
 }
 
 .contact-list {
@@ -833,9 +946,9 @@ body {
 /* FOOTER */
 .site-footer {
   position: relative;
-  z-index: 6;
+  z-index: 7;
   background: var(--bg);
-  border-top: 1px solid rgba(67, 56, 202, 0.12);
+  border-top: 1px solid rgba(0, 119, 200, 0.12);
   padding: 1.8rem 0;
   font-size: 0.86rem;
   color: var(--text-muted);
@@ -1024,6 +1137,33 @@ body {
 
   .contact-card {
     padding: 1.4rem;
+  }
+
+  .tariff-table thead {
+    display: none;
+  }
+
+  .tariff-table,
+  .tariff-table tbody,
+  .tariff-table tr,
+  .tariff-table td {
+    display: block;
+    width: 100%;
+  }
+
+  .tariff-table tr {
+    padding: 0.85rem 0;
+    border-bottom: 1px solid rgba(0, 119, 200, 0.14);
+  }
+
+  .tariff-table td {
+    padding: 0.35rem 1rem;
+  }
+
+  .tariff-table td[data-label]::before {
+    content: attr(data-label) ": ";
+    font-weight: 600;
+    color: var(--text-muted);
   }
 
   .sheet {
