@@ -117,22 +117,32 @@
   );
   document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
 
-  // Creative Overlapping Scroll Depth for Hero Sheet
+  // Creative Overlapping Scroll Depth for Hero Sheet + Back-to-Top Arrow
   const heroSheet = document.querySelector('.sheet-1');
-  if (!reducedMotion && heroSheet) {
+  const scrollTopBtn = document.getElementById('scroll-top-btn');
+  scrollTopBtn?.addEventListener('click', () => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+
+  if (heroSheet || scrollTopBtn) {
     let ticking = false;
     window.addEventListener('scroll', () => {
       if (!ticking) {
         window.requestAnimationFrame(() => {
-          const y = Math.min(window.scrollY, 520);
-          if (window.innerWidth >= 981 && window.innerHeight >= 700) {
-            const scale = 1 - (y / 520) * 0.045;
-            const opacity = 1 - (y / 520) * 0.35;
-            heroSheet.style.transform = `scale(${scale.toFixed(4)})`;
-            heroSheet.style.opacity = `${opacity.toFixed(3)}`;
-          } else {
-            heroSheet.style.transform = '';
-            heroSheet.style.opacity = '';
+          if (scrollTopBtn) {
+            scrollTopBtn.classList.toggle('visible', window.scrollY > 260);
+          }
+          if (!reducedMotion && heroSheet) {
+            const y = Math.min(window.scrollY, 520);
+            if (window.innerWidth >= 981 && window.innerHeight >= 700) {
+              const scale = 1 - (y / 520) * 0.045;
+              const opacity = 1 - (y / 520) * 0.35;
+              heroSheet.style.transform = `scale(${scale.toFixed(4)})`;
+              heroSheet.style.opacity = `${opacity.toFixed(3)}`;
+            } else {
+              heroSheet.style.transform = '';
+              heroSheet.style.opacity = '';
+            }
           }
           ticking = false;
         });

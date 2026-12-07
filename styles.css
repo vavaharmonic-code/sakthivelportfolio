@@ -44,8 +44,12 @@ body {
   background: var(--bg);
   color: var(--text);
   line-height: 1.6;
-  overflow-x: hidden;
+  overflow-x: clip;
   transition: background 0.25s ease, color 0.25s ease;
+}
+
+main {
+  padding-top: 68px;
 }
 
 .container {
@@ -133,12 +137,14 @@ body {
   }
 }
 
-/* Header */
+/* Header (Fixed so it always stays locked on mobile & desktop) */
 .site-header {
-  position: sticky;
+  position: fixed;
   top: 0;
-  z-index: 40;
-  background: rgba(248, 250, 252, 0.94);
+  left: 0;
+  right: 0;
+  z-index: 50;
+  background: rgba(248, 250, 252, 0.96);
   backdrop-filter: blur(12px);
   border-bottom: 1px solid rgba(0, 119, 200, 0.1);
 }
@@ -233,9 +239,15 @@ body {
 
 .mobile-drawer {
   display: none;
+  position: fixed;
+  top: 68px;
+  left: 0;
+  right: 0;
+  z-index: 49;
   flex-direction: column;
   padding: 1rem 1.4rem;
   background: var(--surface);
+  border-bottom: 1px solid rgba(0, 119, 200, 0.14);
   gap: 0.75rem;
 }
 
@@ -495,7 +507,7 @@ body {
 .app-card {
   background: var(--surface-card);
   border: none;
-  border-radius: 0;
+  border-radius: 10px;
   overflow: hidden;
   display: flex;
   flex-direction: column;
@@ -1132,6 +1144,38 @@ body {
 .toast.show {
   opacity: 1;
   transform: translateY(0);
+}
+
+/* Back to Top Up Arrow Button */
+.scroll-top-btn {
+  position: fixed;
+  right: 1.25rem;
+  bottom: 1.35rem;
+  z-index: 60;
+  width: 40px;
+  height: 40px;
+  border: none;
+  border-radius: 8px;
+  background: linear-gradient(135deg, #0077C8, #0A54B8);
+  color: #FFFFFF;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(10px);
+  transition: opacity 0.22s ease, transform 0.22s ease, background 0.2s ease;
+}
+
+.scroll-top-btn.visible {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0);
+}
+
+.scroll-top-btn:hover {
+  background: #163A8A;
+  transform: translateY(-2px);
 }
 
 /* Responsive */
