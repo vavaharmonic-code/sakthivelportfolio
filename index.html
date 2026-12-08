@@ -17,6 +17,32 @@
         <a href="#experience">Experience</a>
         <a href="#design">Design Works</a>
         <a href="#apps">Apps</a>
+        <div class="nav-dropdown">
+          <button id="what-i-build-btn" class="nav-drop-trigger" type="button" aria-expanded="false" aria-controls="what-i-build-menu">
+            <span>What I Build</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14" aria-hidden="true">
+              <path d="m6 9 6 6 6-6"></path>
+            </svg>
+          </button>
+          <div id="what-i-build-menu" class="nav-drop-menu" role="menu">
+            <a href="#build-business" role="menuitem" data-build-target="build-business">
+              <strong>Business &amp; Shop Apps</strong>
+              <small>Billing, Inventory, Cashflow</small>
+            </a>
+            <a href="#build-crm" role="menuitem" data-build-target="build-crm">
+              <strong>CRM &amp; Booking Systems</strong>
+              <small>Leads, Appointments, Portals</small>
+            </a>
+            <a href="#build-team" role="menuitem" data-build-target="build-team">
+              <strong>Team &amp; Operations Tools</strong>
+              <small>Attendance, Tasks, Dashboards</small>
+            </a>
+            <a href="#build-stores" role="menuitem" data-build-target="build-stores">
+              <strong>Mini Stores &amp; Web Apps</strong>
+              <small>Product Catalogs, Custom Tools, AI/Automation</small>
+            </a>
+          </div>
+        </div>
         <a href="#tariff">Freelance Tariff</a>
         <a href="#contact">Contact</a>
       </nav>
@@ -46,6 +72,32 @@
     <a href="#experience">Experience</a>
     <a href="#design">Design Works</a>
     <a href="#apps">Apps</a>
+    <div class="mobile-submenu">
+      <button id="mobile-build-toggle" class="mobile-sub-trigger" type="button" aria-expanded="false">
+        <span>What I Build</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16" aria-hidden="true">
+          <path d="m6 9 6 6 6-6"></path>
+        </svg>
+      </button>
+      <div id="mobile-build-list" class="mobile-sub-list">
+        <a href="#build-business" data-build-target="build-business">
+          <strong>Business &amp; Shop Apps</strong>
+          <small>Billing, Inventory, Cashflow</small>
+        </a>
+        <a href="#build-crm" data-build-target="build-crm">
+          <strong>CRM &amp; Booking Systems</strong>
+          <small>Leads, Appointments, Portals</small>
+        </a>
+        <a href="#build-team" data-build-target="build-team">
+          <strong>Team &amp; Operations Tools</strong>
+          <small>Attendance, Tasks, Dashboards</small>
+        </a>
+        <a href="#build-stores" data-build-target="build-stores">
+          <strong>Mini Stores &amp; Web Apps</strong>
+          <small>Product Catalogs, Custom Tools, AI/Automation</small>
+        </a>
+      </div>
+    </div>
     <a href="#tariff">Freelance Tariff</a>
     <a href="#contact">Contact</a>
   </div>
@@ -396,8 +448,53 @@
       </div>
     </section>
 
-    <!-- SECTION 4: FREELANCE TARIFF -->
-    <section id="tariff" class="section sheet sheet-5">
+    <!-- SECTION 4: WHAT I BUILD -->
+    <section id="what-i-build" class="section sheet sheet-5">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow">Custom Web Solutions</p>
+          <h2>What I Build</h2>
+          <p>Practical, fast, mobile-ready web applications tailored for shops, service teams, and growing businesses.</p>
+        </div>
+
+        <div class="build-grid">
+          <article id="build-business" class="build-card reveal" data-tilt data-tilt-max="4">
+            <span class="build-num">01</span>
+            <h3>Business &amp; Shop Apps</h3>
+            <p class="build-sub">Billing, Inventory, Cashflow</p>
+            <p class="build-desc">Clean point-of-sale billing counters, stock &amp; supplier trackers, daily cashflow summaries, and printable invoice generators built for speed.</p>
+            <a href="#contact" class="build-cta" data-prefill-topic="Business &amp; Shop Apps (Billing, Inventory, Cashflow)">Discuss This App →</a>
+          </article>
+
+          <article id="build-crm" class="build-card reveal" data-tilt data-tilt-max="4">
+            <span class="build-num">02</span>
+            <h3>CRM &amp; Booking Systems</h3>
+            <p class="build-sub">Leads, Appointments, Portals</p>
+            <p class="build-desc">Simple lead pipelines, client follow-up boards, appointment scheduling pages, and branded customer self-service portals.</p>
+            <a href="#contact" class="build-cta" data-prefill-topic="CRM &amp; Booking Systems (Leads, Appointments, Portals)">Discuss This System →</a>
+          </article>
+
+          <article id="build-team" class="build-card reveal" data-tilt data-tilt-max="4">
+            <span class="build-num">03</span>
+            <h3>Team &amp; Operations Tools</h3>
+            <p class="build-sub">Attendance, Tasks, Dashboards</p>
+            <p class="build-desc">Daily staff attendance logs, task &amp; workflow boards, Google Sheets/Drive data portals, and visual KPI reporting dashboards.</p>
+            <a href="#contact" class="build-cta" data-prefill-topic="Team &amp; Operations Tools (Attendance, Tasks, Dashboards)">Discuss This Tool →</a>
+          </article>
+
+          <article id="build-stores" class="build-card reveal" data-tilt data-tilt-max="4">
+            <span class="build-num">04</span>
+            <h3>Mini Stores &amp; Web Apps</h3>
+            <p class="build-sub">Product Catalogs, Custom Tools, AI/Automation</p>
+            <p class="build-desc">WhatsApp-ready digital product catalogs, interactive calculators &amp; utilities, and AI-assisted workflow automations deployed on Vercel.</p>
+            <a href="#contact" class="build-cta" data-prefill-topic="Mini Stores &amp; Web Apps (Product Catalogs, Custom Tools, AI/Automation)">Discuss This Build →</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 5: FREELANCE TARIFF -->
+    <section id="tariff" class="section section-tinted sheet sheet-6">
       <div class="container">
         <div class="section-head reveal">
           <p class="eyebrow">VAVA Harmonic Labs · Service Tariff</p>
@@ -533,8 +630,8 @@
       </div>
     </section>
 
-    <!-- SECTION 5: CONTACT -->
-    <section id="contact" class="section section-tinted sheet sheet-6">
+    <!-- SECTION 6: CONTACT -->
+    <section id="contact" class="section sheet sheet-7">
       <div class="container">
         <div class="contact-card reveal">
           <div>

@@ -11,6 +11,37 @@
 
   // Smooth scroll for in-page links positioned accurately below sticky header without #hash
   const mobileDrawer = document.getElementById('mobile-drawer');
+  const navDropdown = document.querySelector('.nav-dropdown');
+  const navDropBtn = document.getElementById('what-i-build-btn');
+  const mobileBuildWrap = document.querySelector('.mobile-submenu');
+  const mobileBuildBtn = document.getElementById('mobile-build-toggle');
+
+  function scrollToElement(el) {
+    const headerEl = document.querySelector('.site-header');
+    const headerHeight = headerEl ? headerEl.getBoundingClientRect().height : 68;
+    const extraOffset = el.classList.contains('build-card') ? 16 : 0;
+    const targetTop = el.getBoundingClientRect().top + window.scrollY - headerHeight - extraOffset;
+    window.scrollTo({ top: Math.max(0, targetTop), behavior: 'smooth' });
+  }
+
+  navDropBtn?.addEventListener('click', (e) => {
+    e.stopPropagation();
+    const isOpen = navDropdown.classList.toggle('open');
+    navDropBtn.setAttribute('aria-expanded', String(isOpen));
+  });
+
+  mobileBuildBtn?.addEventListener('click', () => {
+    const isOpen = mobileBuildWrap.classList.toggle('open');
+    mobileBuildBtn.setAttribute('aria-expanded', String(isOpen));
+  });
+
+  document.addEventListener('click', (e) => {
+    if (navDropdown && !navDropdown.contains(e.target)) {
+      navDropdown.classList.remove('open');
+      navDropBtn?.setAttribute('aria-expanded', 'false');
+    }
+  });
+
   document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
     anchor.addEventListener('click', (e) => {
       const id = anchor.getAttribute('href');
@@ -18,6 +49,10 @@
       if (mobileDrawer && mobileDrawer.classList.contains('open')) {
         mobileDrawer.classList.remove('open');
         mobileDrawer.setAttribute('aria-hidden', 'true');
+      }
+      if (navDropdown && navDropdown.classList.contains('open')) {
+        navDropdown.classList.remove('open');
+        navDropBtn?.setAttribute('aria-expanded', 'false');
       }
       if (id === '#top') {
         e.preventDefault();
@@ -27,10 +62,16 @@
       const target = document.querySelector(id);
       if (target) {
         e.preventDefault();
-        const headerEl = document.querySelector('.site-header');
-        const headerHeight = headerEl ? headerEl.getBoundingClientRect().height : 68;
-        const targetTop = target.getBoundingClientRect().top + window.scrollY - headerHeight;
-        window.scrollTo({ top: Math.max(0, targetTop), behavior: 'smooth' });
+        scrollToElement(target);
+        if (anchor.dataset.buildTarget) {
+          document.querySelectorAll('.build-card.is-highlighted').forEach((c) => c.classList.remove('is-highlighted'));
+          target.classList.add('is-highlighted');
+          setTimeout(() => target.classList.remove('is-highlighted'), 1800);
+        }
+        if (anchor.dataset.prefillTopic) {
+          const topicInput = document.querySelector('#contact-form input[name="topic"]');
+          if (topicInput) topicInput.value = anchor.dataset.prefillTopic;
+        }
       }
     });
   });

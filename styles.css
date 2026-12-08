@@ -128,7 +128,8 @@ main {
 .sheet-3 { z-index: 3; }
 .sheet-4 { z-index: 4; }
 .sheet-5 { z-index: 5; }
-.sheet-6 { z-index: 6; padding-bottom: 5rem; }
+.sheet-6 { z-index: 6; }
+.sheet-7 { z-index: 7; padding-bottom: 5rem; }
 
 @media (min-width: 981px) and (min-height: 700px) {
   .sheet-1 {
@@ -191,7 +192,8 @@ main {
 
 .nav-links {
   display: flex;
-  gap: 1.8rem;
+  align-items: center;
+  gap: 1.6rem;
 }
 
 .nav-links a {
@@ -203,6 +205,89 @@ main {
 
 .nav-links a:hover {
   color: var(--accent);
+}
+
+/* Desktop Dropdown for What I Build */
+.nav-dropdown {
+  position: relative;
+}
+
+.nav-drop-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.32rem;
+  padding: 0.35rem 0;
+  border: none;
+  background: transparent;
+  color: var(--text-muted);
+  font-family: var(--font-body);
+  font-size: 0.92rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.nav-drop-trigger:hover,
+.nav-dropdown.open .nav-drop-trigger {
+  color: var(--accent);
+}
+
+.nav-drop-trigger svg {
+  transition: transform 0.2s ease;
+}
+
+.nav-dropdown.open .nav-drop-trigger svg {
+  transform: rotate(180deg);
+}
+
+.nav-drop-menu {
+  position: absolute;
+  top: calc(100% + 10px);
+  left: 0;
+  width: 310px;
+  background: var(--surface-card);
+  border: 1px solid rgba(0, 119, 200, 0.16);
+  padding: 0.45rem;
+  display: none;
+  z-index: 70;
+}
+
+.nav-dropdown.open .nav-drop-menu {
+  display: grid;
+  gap: 0.25rem;
+}
+
+@media (hover: hover) {
+  .nav-dropdown:hover .nav-drop-menu {
+    display: grid;
+    gap: 0.25rem;
+  }
+}
+
+.nav-drop-menu a {
+  display: block;
+  padding: 0.65rem 0.8rem;
+  text-decoration: none;
+  color: var(--text);
+  transition: background 0.16s ease;
+}
+
+.nav-drop-menu a:hover {
+  background: var(--surface);
+  color: var(--text);
+}
+
+.nav-drop-menu strong {
+  display: block;
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.nav-drop-menu small {
+  display: block;
+  font-size: 0.76rem;
+  color: var(--accent);
+  margin-top: 0.1rem;
 }
 
 .nav-actions {
@@ -259,6 +344,62 @@ main {
   text-decoration: none;
   color: var(--text);
   font-weight: 600;
+}
+
+.mobile-submenu {
+  display: grid;
+  gap: 0.45rem;
+}
+
+.mobile-sub-trigger {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: 0.25rem 0;
+  border: none;
+  background: transparent;
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.mobile-sub-trigger svg {
+  transition: transform 0.2s ease;
+}
+
+.mobile-submenu.open .mobile-sub-trigger svg {
+  transform: rotate(180deg);
+}
+
+.mobile-sub-list {
+  display: none;
+  padding-left: 0.85rem;
+  border-left: 2px solid var(--accent);
+  gap: 0.55rem;
+}
+
+.mobile-submenu.open .mobile-sub-list {
+  display: grid;
+}
+
+.mobile-sub-list a {
+  display: block;
+  padding: 0.25rem 0;
+}
+
+.mobile-sub-list strong {
+  display: block;
+  font-size: 0.88rem;
+}
+
+.mobile-sub-list small {
+  display: block;
+  font-size: 0.76rem;
+  color: var(--accent);
+  font-weight: 500;
 }
 
 /* Buttons (Flat & Crisp, Sharp Corners) */
@@ -776,6 +917,72 @@ main {
   gap: 1rem;
 }
 
+/* WHAT I BUILD */
+.build-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.45rem;
+  perspective: 1200px;
+}
+
+.build-card {
+  padding: 1.65rem;
+  background: var(--surface);
+  border: none;
+  display: flex;
+  flex-direction: column;
+  scroll-margin-top: 84px;
+  transition: transform 0.22s ease-out, background 0.25s ease, outline 0.25s ease;
+}
+
+.build-card.is-highlighted {
+  outline: 2px solid var(--accent);
+  background: #DCEBFF;
+}
+
+[data-theme="dark"] .build-card.is-highlighted {
+  background: #1D3158;
+}
+
+.build-num {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--accent);
+  letter-spacing: 0.08em;
+  margin-bottom: 0.45rem;
+}
+
+.build-card h3 {
+  font-family: var(--font-display);
+  font-size: 1.22rem;
+  margin: 0 0 0.25rem;
+}
+
+.build-sub {
+  margin: 0 0 0.8rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--accent);
+}
+
+.build-desc {
+  margin: 0 0 1.25rem;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+
+.build-cta {
+  margin-top: auto;
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: var(--accent);
+  text-decoration: none;
+}
+
+.build-cta:hover {
+  text-decoration: underline;
+}
+
 /* FREELANCE TARIFF */
 .tariff-block {
   margin-bottom: 2.4rem;
@@ -788,6 +995,10 @@ main {
   margin: 0 0 0.85rem;
 }
 
+.section-tinted .tariff-heading {
+  color: #FFFFFF;
+}
+
 .tariff-table-wrap {
   width: 100%;
   overflow-x: auto;
@@ -796,12 +1007,12 @@ main {
 .tariff-table {
   width: 100%;
   border-collapse: collapse;
-  background: var(--surface);
+  background: var(--surface-card);
   text-align: left;
 }
 
 .tariff-table thead th {
-  background: #163A8A;
+  background: #0F2B6B;
   color: #FFFFFF;
   font-size: 0.85rem;
   font-weight: 600;
@@ -844,7 +1055,8 @@ main {
 }
 
 .tariff-terms {
-  background: var(--surface);
+  background: var(--surface-card);
+  color: var(--text);
   padding: 1.65rem 1.85rem;
 }
 
@@ -875,7 +1087,7 @@ main {
 }
 
 .tariff-actions .btn-outline {
-  background: var(--surface-card);
+  background: var(--surface);
 }
 
 /* CONTACT */
@@ -885,7 +1097,7 @@ main {
   gap: 2.5rem;
   padding: 2.4rem;
   border-radius: 0;
-  background: var(--surface-card);
+  background: var(--surface);
   color: var(--text);
   border: none;
 }
@@ -908,7 +1120,7 @@ main {
 
 .contact-card .contact-form input,
 .contact-card .contact-form textarea {
-  background: var(--surface);
+  background: var(--surface-card);
 }
 
 .contact-list {
@@ -989,7 +1201,7 @@ main {
 /* FOOTER */
 .site-footer {
   position: relative;
-  z-index: 7;
+  z-index: 8;
   background: var(--bg);
   border-top: 1px solid rgba(0, 119, 200, 0.12);
   padding: 1.8rem 0;
@@ -1215,6 +1427,7 @@ main {
 
   .apps-grid,
   .design-grid,
+  .build-grid,
   .cv-meta-row {
     grid-template-columns: 1fr;
   }
