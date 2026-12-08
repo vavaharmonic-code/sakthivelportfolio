@@ -1,7 +1,7 @@
 :root {
-  --bg: #E6E6E6;
+  --bg: #F2F2F2;
   --bg-tinted: linear-gradient(135deg, #0077C8 0%, #0A54B8 55%, #163A8A 100%);
-  --surface: #F4F8FE;
+  --surface: #E8F1FC;
   --surface-card: #FFFFFF;
   --border: transparent;
   --border-strong: rgba(0, 119, 200, 0.25);
@@ -145,7 +145,7 @@ main {
   left: 0;
   right: 0;
   z-index: 50;
-  background: rgba(230, 230, 230, 0.96);
+  background: rgba(242, 242, 242, 0.96);
   backdrop-filter: blur(12px);
   border-bottom: 1px solid rgba(0, 0, 0, 0.08);
 }
@@ -620,8 +620,8 @@ main {
 
 .portrait-circle-wrap {
   position: relative;
-  width: 264px;
-  height: 264px;
+  width: 210px;
+  height: 210px;
   display: grid;
   place-items: center;
   transform-style: preserve-3d;
@@ -629,7 +629,7 @@ main {
 
 .portrait-ring-bg {
   position: absolute;
-  inset: -12px;
+  inset: -10px;
   border-radius: 50%;
   background: linear-gradient(135deg, #0077C8, #163A8A);
   opacity: 0.2;
@@ -638,8 +638,8 @@ main {
 
 .portrait-circle {
   position: relative;
-  width: 264px;
-  height: 264px;
+  width: 210px;
+  height: 210px;
   border-radius: 50%;
   overflow: hidden;
   background: #FFFFFF;
@@ -651,7 +651,7 @@ main {
   height: 100%;
   object-fit: cover;
   object-position: center center;
-  transform: translateY(-9px) scale(1.14);
+  transform: translateY(-7px) scale(1.14);
   transform-origin: center 55%;
   display: block;
 }
