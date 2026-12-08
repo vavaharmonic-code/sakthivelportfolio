@@ -193,18 +193,48 @@ main {
 .nav-links {
   display: flex;
   align-items: center;
-  gap: 1.6rem;
+  gap: 1.45rem;
 }
 
 .nav-links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.36rem;
   text-decoration: none;
   color: var(--text-muted);
-  font-size: 0.92rem;
+  font-size: 0.91rem;
   font-weight: 500;
+}
+
+.nav-ico {
+  width: 15px;
+  height: 15px;
+  flex-shrink: 0;
+  opacity: 0.8;
 }
 
 .nav-links a:hover {
   color: var(--accent);
+}
+
+.nav-links a:hover .nav-ico,
+.nav-drop-trigger:hover .nav-ico,
+.nav-dropdown.open .nav-ico {
+  opacity: 1;
+}
+
+.drop-item-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.65rem;
+}
+
+.drop-ico {
+  width: 17px;
+  height: 17px;
+  color: var(--accent);
+  flex-shrink: 0;
+  margin-top: 2px;
 }
 
 /* Desktop Dropdown for What I Build */
@@ -469,7 +499,34 @@ main {
   font-size: clamp(1.8rem, 3.2vw, 2.5rem);
   line-height: 1.12;
   letter-spacing: -0.025em;
-  margin: 0 0 0.65rem;
+  margin: 0;
+}
+
+.section-title-row {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  margin-bottom: 0.65rem;
+}
+
+.section-ico-box {
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  background: var(--surface);
+  color: var(--accent);
+}
+
+.section-ico-box svg {
+  width: 21px;
+  height: 21px;
+}
+
+.section-tinted .section-ico-box {
+  background: rgba(255, 255, 255, 0.14);
+  color: #FFFFFF;
 }
 
 .section-head p:last-child {
@@ -514,9 +571,23 @@ main {
 .hero-stats {
   display: flex;
   flex-wrap: wrap;
-  gap: 2.2rem;
+  gap: 2rem;
   padding-top: 1.4rem;
   border-top: 1px solid rgba(67, 56, 202, 0.16);
+}
+
+.stat-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+}
+
+.stat-ico {
+  width: 19px;
+  height: 19px;
+  color: var(--accent);
+  flex-shrink: 0;
+  margin-top: 3px;
 }
 
 .hero-stats strong {
@@ -785,6 +856,27 @@ main {
   display: none;
 }
 
+.card-top-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.75rem;
+}
+
+.card-ico {
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  background: var(--surface-card);
+  color: var(--accent);
+}
+
+.card-ico svg {
+  width: 19px;
+  height: 19px;
+}
+
 .design-cat {
   display: inline-block;
   font-size: 0.75rem;
@@ -792,7 +884,7 @@ main {
   text-transform: uppercase;
   letter-spacing: 0.08em;
   color: var(--accent);
-  margin-bottom: 0.4rem;
+  margin-bottom: 0;
 }
 
 .design-card h3 {
@@ -886,10 +978,30 @@ main {
   border: none;
 }
 
+.aside-head {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.7rem;
+}
+
+.aside-ico {
+  width: 18px;
+  height: 18px;
+  color: var(--accent);
+  flex-shrink: 0;
+}
+
+.aside-head h3 {
+  font-family: var(--font-display);
+  font-size: 1.02rem;
+  margin: 0;
+}
+
 .aside-card h3 {
   font-family: var(--font-display);
   font-size: 1.02rem;
-  margin: 0 0 0.7rem;
+  margin: 0;
 }
 
 .aside-card ul {
@@ -949,7 +1061,6 @@ main {
   font-weight: 700;
   color: var(--accent);
   letter-spacing: 0.08em;
-  margin-bottom: 0.45rem;
 }
 
 .build-card h3 {
@@ -989,10 +1100,19 @@ main {
 }
 
 .tariff-heading {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
   font-family: var(--font-display);
   font-size: 1.15rem;
   color: var(--accent);
   margin: 0 0 0.85rem;
+}
+
+.inline-h-ico {
+  width: 19px;
+  height: 19px;
+  flex-shrink: 0;
 }
 
 .section-tinted .tariff-heading {
@@ -1108,7 +1228,7 @@ main {
 
 .contact-card h2 {
   font-family: var(--font-display);
-  margin: 0 0 0.6rem;
+  margin: 0;
   font-size: 2rem;
   letter-spacing: -0.02em;
 }
@@ -1125,7 +1245,21 @@ main {
 
 .contact-list {
   display: grid;
-  gap: 1rem;
+  gap: 1.05rem;
+}
+
+.contact-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+}
+
+.contact-ico {
+  width: 18px;
+  height: 18px;
+  color: var(--accent);
+  flex-shrink: 0;
+  margin-top: 3px;
 }
 
 .contact-list span {
