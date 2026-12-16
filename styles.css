@@ -494,7 +494,8 @@ main {
   margin-bottom: 2.5rem;
 }
 
-.section-head h2 {
+.section-head h2,
+.contact-card h2 {
   position: relative;
   display: inline-block;
   padding-bottom: 0.35rem;
@@ -505,7 +506,8 @@ main {
   margin: 0;
 }
 
-.section-head h2::after {
+.section-head h2::after,
+.contact-card h2::after {
   content: '';
   position: absolute;
   left: 0;
@@ -581,7 +583,8 @@ main {
 @media (prefers-reduced-motion: reduce) {
   .section-ico-box,
   .reveal .section-title-row h2,
-  .section-head h2::after {
+  .section-head h2::after,
+  .contact-card h2::after {
     transform: none !important;
     opacity: 1 !important;
     transition: none !important;
