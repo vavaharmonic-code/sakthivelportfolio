@@ -16,12 +16,23 @@
   const mobileBuildWrap = document.querySelector('.mobile-submenu');
   const mobileBuildBtn = document.getElementById('mobile-build-toggle');
 
+  function replaySectionTitle(sectionEl) {
+    if (reducedMotion) return;
+    const headReveal = sectionEl.querySelector('.section-head.reveal, .contact-card.reveal');
+    if (!headReveal) return;
+    headReveal.classList.remove('visible');
+    void headReveal.offsetWidth;
+    requestAnimationFrame(() => headReveal.classList.add('visible'));
+  }
+
   function scrollToElement(el) {
     const headerEl = document.querySelector('.site-header');
     const headerHeight = headerEl ? headerEl.getBoundingClientRect().height : 68;
     const extraOffset = el.classList.contains('build-card') ? 16 : 0;
     const targetTop = el.getBoundingClientRect().top + window.scrollY - headerHeight - extraOffset;
     window.scrollTo({ top: Math.max(0, targetTop), behavior: 'smooth' });
+    const parentSection = el.closest('section') || el;
+    replaySectionTitle(parentSection);
   }
 
   navDropBtn?.addEventListener('click', (e) => {
