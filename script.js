@@ -253,16 +253,40 @@
 
   // Design Category Filter
   const filterChips = document.querySelectorAll('.filter-chip');
+  const designGrid = document.getElementById('design-grid');
   const designCards = document.querySelectorAll('.design-card');
+
+  function applyDesignFilter(filter) {
+    let visibleCount = 0;
+    designCards.forEach((card) => {
+      const cats = (card.dataset.category || '').split(' ');
+      const show = filter === 'all' || cats.includes(filter);
+      card.classList.toggle('hidden-card', !show);
+      if (show) {
+        visibleCount += 1;
+        card.classList.add('visible');
+      }
+    });
+    if (designGrid) {
+      designGrid.classList.toggle('is-all-view', filter === 'all');
+      designGrid.classList.toggle('is-single-item', filter !== 'all' && visibleCount === 1);
+      designGrid.classList.toggle('is-two-items', filter !== 'all' && visibleCount === 2);
+    }
+  }
+
   filterChips.forEach((chip) => {
     chip.addEventListener('click', () => {
       filterChips.forEach((c) => c.classList.remove('active'));
       chip.classList.add('active');
-      const filter = chip.dataset.filter;
-      designCards.forEach((card) => {
-        const cats = (card.dataset.category || '').split(' ');
-        card.classList.toggle('hidden-card', filter !== 'all' && !cats.includes(filter));
-      });
+      applyDesignFilter(chip.dataset.filter || 'all');
+    });
+  });
+
+  // Resume download feedback + mobile drawer close
+  document.querySelectorAll('.nav-resume-link, .mobile-resume-link').forEach((link) => {
+    link.addEventListener('click', () => {
+      closeAllMenus({ dismissHover: true });
+      showToast('Downloading Sakthivel G Resume (PNG)...');
     });
   });
 
