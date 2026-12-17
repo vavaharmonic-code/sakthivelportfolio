@@ -285,7 +285,7 @@ main {
 }
 
 @media (hover: hover) {
-  .nav-dropdown:hover .nav-drop-menu {
+  .nav-dropdown:not(.scroll-dismissed):hover .nav-drop-menu {
     display: grid;
     gap: 0.25rem;
   }

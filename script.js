@@ -11,10 +11,40 @@
 
   // Smooth scroll for in-page links positioned accurately below sticky header without #hash
   const mobileDrawer = document.getElementById('mobile-drawer');
+  const mobileBtn = document.getElementById('mobile-menu-btn');
   const navDropdown = document.querySelector('.nav-dropdown');
   const navDropBtn = document.getElementById('what-i-build-btn');
   const mobileBuildWrap = document.querySelector('.mobile-submenu');
   const mobileBuildBtn = document.getElementById('mobile-build-toggle');
+  let menuOpenScrollY = window.scrollY;
+
+  function hasOpenMenus() {
+    return Boolean(
+      mobileDrawer?.classList.contains('open') ||
+      mobileBuildWrap?.classList.contains('open') ||
+      navDropdown?.classList.contains('open') ||
+      (navDropdown && !navDropdown.classList.contains('scroll-dismissed') && navDropdown.matches(':hover'))
+    );
+  }
+
+  function closeAllMenus({ dismissHover = false } = {}) {
+    if (mobileDrawer?.classList.contains('open')) {
+      mobileDrawer.classList.remove('open');
+      mobileDrawer.setAttribute('aria-hidden', 'true');
+      mobileBtn?.setAttribute('aria-expanded', 'false');
+    }
+    if (mobileBuildWrap?.classList.contains('open')) {
+      mobileBuildWrap.classList.remove('open');
+      mobileBuildBtn?.setAttribute('aria-expanded', 'false');
+    }
+    if (navDropdown?.classList.contains('open')) {
+      navDropdown.classList.remove('open');
+      navDropBtn?.setAttribute('aria-expanded', 'false');
+    }
+    if (dismissHover && navDropdown) {
+      navDropdown.classList.add('scroll-dismissed');
+    }
+  }
 
   function replaySectionTitle(sectionEl) {
     if (reducedMotion) return;
@@ -35,15 +65,26 @@
     replaySectionTitle(parentSection);
   }
 
+  navDropdown?.addEventListener('mouseenter', () => {
+    menuOpenScrollY = window.scrollY;
+  });
+
+  navDropdown?.addEventListener('mouseleave', () => {
+    navDropdown.classList.remove('scroll-dismissed');
+  });
+
   navDropBtn?.addEventListener('click', (e) => {
     e.stopPropagation();
+    navDropdown.classList.remove('scroll-dismissed');
     const isOpen = navDropdown.classList.toggle('open');
     navDropBtn.setAttribute('aria-expanded', String(isOpen));
+    if (isOpen) menuOpenScrollY = window.scrollY;
   });
 
   mobileBuildBtn?.addEventListener('click', () => {
     const isOpen = mobileBuildWrap.classList.toggle('open');
     mobileBuildBtn.setAttribute('aria-expanded', String(isOpen));
+    if (isOpen) menuOpenScrollY = window.scrollY;
   });
 
   document.addEventListener('click', (e) => {
@@ -51,20 +92,20 @@
       navDropdown.classList.remove('open');
       navDropBtn?.setAttribute('aria-expanded', 'false');
     }
+    if (
+      mobileDrawer?.classList.contains('open') &&
+      !mobileDrawer.contains(e.target) &&
+      !mobileBtn?.contains(e.target)
+    ) {
+      closeAllMenus();
+    }
   });
 
   document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
     anchor.addEventListener('click', (e) => {
       const id = anchor.getAttribute('href');
       if (!id || id === '#') return;
-      if (mobileDrawer && mobileDrawer.classList.contains('open')) {
-        mobileDrawer.classList.remove('open');
-        mobileDrawer.setAttribute('aria-hidden', 'true');
-      }
-      if (navDropdown && navDropdown.classList.contains('open')) {
-        navDropdown.classList.remove('open');
-        navDropBtn?.setAttribute('aria-expanded', 'false');
-      }
+      closeAllMenus({ dismissHover: true });
       if (id === '#top') {
         e.preventDefault();
         window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -111,10 +152,16 @@
   });
 
   // Mobile Menu
-  const mobileBtn = document.getElementById('mobile-menu-btn');
   mobileBtn?.addEventListener('click', () => {
     const open = mobileDrawer.classList.toggle('open');
     mobileDrawer.setAttribute('aria-hidden', String(!open));
+    mobileBtn.setAttribute('aria-expanded', String(open));
+    if (open) {
+      menuOpenScrollY = window.scrollY;
+    } else if (mobileBuildWrap?.classList.contains('open')) {
+      mobileBuildWrap.classList.remove('open');
+      mobileBuildBtn?.setAttribute('aria-expanded', 'false');
+    }
   });
 
   // Print CV
@@ -176,32 +223,33 @@
     window.scrollTo({ top: 0, behavior: 'smooth' });
   });
 
-  if (heroSheet || scrollTopBtn) {
-    let ticking = false;
-    window.addEventListener('scroll', () => {
-      if (!ticking) {
-        window.requestAnimationFrame(() => {
-          if (scrollTopBtn) {
-            scrollTopBtn.classList.toggle('visible', window.scrollY > 260);
+  let scrollTicking = false;
+  window.addEventListener('scroll', () => {
+    if (hasOpenMenus() && Math.abs(window.scrollY - menuOpenScrollY) > 4) {
+      closeAllMenus({ dismissHover: true });
+    }
+    if ((heroSheet || scrollTopBtn) && !scrollTicking) {
+      window.requestAnimationFrame(() => {
+        if (scrollTopBtn) {
+          scrollTopBtn.classList.toggle('visible', window.scrollY > 260);
+        }
+        if (!reducedMotion && heroSheet) {
+          const y = Math.min(window.scrollY, 520);
+          if (window.innerWidth >= 981 && window.innerHeight >= 700) {
+            const scale = 1 - (y / 520) * 0.045;
+            const opacity = 1 - (y / 520) * 0.35;
+            heroSheet.style.transform = `scale(${scale.toFixed(4)})`;
+            heroSheet.style.opacity = `${opacity.toFixed(3)}`;
+          } else {
+            heroSheet.style.transform = '';
+            heroSheet.style.opacity = '';
           }
-          if (!reducedMotion && heroSheet) {
-            const y = Math.min(window.scrollY, 520);
-            if (window.innerWidth >= 981 && window.innerHeight >= 700) {
-              const scale = 1 - (y / 520) * 0.045;
-              const opacity = 1 - (y / 520) * 0.35;
-              heroSheet.style.transform = `scale(${scale.toFixed(4)})`;
-              heroSheet.style.opacity = `${opacity.toFixed(3)}`;
-            } else {
-              heroSheet.style.transform = '';
-              heroSheet.style.opacity = '';
-            }
-          }
-          ticking = false;
-        });
-        ticking = true;
-      }
-    }, { passive: true });
-  }
+        }
+        scrollTicking = false;
+      });
+      scrollTicking = true;
+    }
+  }, { passive: true });
 
   // Design Category Filter
   const filterChips = document.querySelectorAll('.filter-chip');
@@ -259,7 +307,10 @@
   });
 
   document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape') closeAllModals();
+    if (e.key === 'Escape') {
+      closeAllModals();
+      closeAllMenus({ dismissHover: true });
+    }
   });
 
   // Download / Install Modal
