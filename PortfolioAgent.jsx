@@ -75,11 +75,11 @@ const TARIFF_ITEMS = [
     keywords: ['editorial', 'report', 'print', 'brochure', 'catalog', 'typesetting'],
   },
   {
-    title: 'Hourly Design & Technical Consultation',
+    title: 'Hourly Rate — Any Project (Design, Presentation & Web)',
     turnaround: 'Flexible',
-    inr: '₹1,200 / hr',
-    usd: '$20 / hr',
-    keywords: ['hour', 'hourly', 'consult', 'retainer', 'support'],
+    inr: '$25 / hr (INR equiv.)',
+    usd: '$25 / hr',
+    keywords: ['hour', 'hourly', 'per hr', 'per hour', 'hourly basis', 'consult', 'retainer', 'support', '$25', 'மணி'],
   },
 ];
 
@@ -393,11 +393,18 @@ export default function PortfolioAgent({ config = {} }) {
     }
 
     setLeadStep(null);
-    if (/(price|pricing|tariff|cost|rate|rates|fee|budget|payment|how much|charge|billing|விலை|கட்டணம்|பேமெண்ட்)/.test(q)) {
+    if (/(price|pricing|tariff|cost|rate|rates|fee|budget|payment|how much|charge|billing|hour|hourly|per\s*hr|per\s*hour|hourly\s*basis|\$25|மணி|விலை|கட்டணம்|பேமெண்ட்)/.test(q)) {
+      const isHourly = /(hour|hourly|per\s*hr|per\s*hour|hourly\s*basis|\$25|மணி)/.test(q);
       const matched = TARIFF_ITEMS.filter((it) => it.keywords.some((kw) => q.includes(kw)));
-      const showItems = matched.length > 0 ? matched.slice(0, 3) : TARIFF_ITEMS;
+      const showItems = isHourly
+        ? TARIFF_ITEMS.filter((it) => it.usd === '$25 / hr')
+        : matched.length > 0
+          ? matched.slice(0, 3)
+          : TARIFF_ITEMS;
       return {
-        text: 'Here are the matching **VAVA Harmonic Labs** tariff & payment details:',
+        text: isHourly
+          ? 'Yes — Sakthivel works on a flexible **hourly basis at $25 / hr** for **any project** (Design, Presentations, Typesetting, or Web Apps). Here are the hourly details & payment terms:'
+          : 'Here are the matching **VAVA Harmonic Labs** tariff & payment details:',
         rateItems: showItems,
         chips: ['Get a Project Quote', 'Explore Services'],
       };

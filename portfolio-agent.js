@@ -107,13 +107,13 @@
     },
     {
       category: 'Presentation & Visual Communication Design',
-      title: 'Hourly Design & Technical Consultation',
-      desc: 'On-demand UI troubleshooting, rapid prototype updates, deck cleanup or retainer support.',
+      title: 'Hourly Rate — Any Project (Design, Presentation & Web)',
+      desc: 'Flexible hourly basis ($25 / hr) for any project — graphic & brand design, executive presentations, typesetting, UI/UX updates, web app builds, or retainer support.',
       turnaround: 'Flexible',
-      inr: '₹1,200 / hr',
-      usd: '$20 / hr',
-      quoteService: 'Presentation',
-      keywords: ['hour', 'hourly', 'consult', 'consultation', 'retainer', 'support', 'quick fix', 'மணி'],
+      inr: '$25 / hr (INR equiv.)',
+      usd: '$25 / hr',
+      quoteService: 'Hourly Basis ($25/hr — Any Project)',
+      keywords: ['hour', 'hourly', 'per hr', 'per hour', 'hourly basis', 'basis', 'consult', 'consultation', 'retainer', 'support', 'quick fix', '$25', 'மணி'],
     },
   ];
 
@@ -130,7 +130,9 @@
       const inr = row.querySelector('td[data-label="India (INR)"]')?.textContent?.trim() || '';
       const usd = row.querySelector('td[data-label="Global (USD)"]')?.textContent?.trim() || '';
       if (!title || !inr) return;
-      const fallbackMeta = FALLBACK_TARIFF.find((f) => f.title.toLowerCase() === title.toLowerCase());
+      const fallbackMeta = FALLBACK_TARIFF.find(
+        (f) => f.title.toLowerCase() === title.toLowerCase() || (title.toLowerCase().includes('hourly') && f.keywords.includes('hourly'))
+      );
       collected.push({
         category: fallbackMeta ? fallbackMeta.category : 'Service Tariff',
         title,
@@ -148,6 +150,7 @@
   function matchTariffItems(queryText) {
     const items = collectLiveTariffItems();
     const q = (queryText || '').toLowerCase();
+    const isHourlyQuery = /(hour|hourly|per\s*hr|per\s*hour|hourly\s*basis|\$25|மணி)/.test(q);
     const scored = items
       .map((item) => {
         let score = 0;
@@ -155,15 +158,17 @@
           if (q.includes(kw)) score += kw.length >= 5 ? 3 : 2;
         });
         if (q.includes(item.title.toLowerCase())) score += 5;
+        if (isHourlyQuery && item.title.toLowerCase().includes('hourly')) score += 12;
         return { item, score };
       })
       .filter((entry) => entry.score > 0)
       .sort((a, b) => b.score - a.score);
 
     if (scored.length > 0) {
-      return { matched: scored.slice(0, 3).map((s) => s.item), isSpecific: true };
+      const matched = isHourlyQuery ? [scored[0].item] : scored.slice(0, 3).map((s) => s.item);
+      return { matched, isSpecific: true, isHourly: isHourlyQuery };
     }
-    return { matched: items, isSpecific: false };
+    return { matched: items, isSpecific: false, isHourly: false };
   }
 
   const state = {
@@ -415,19 +420,23 @@
       resetLeadFlow();
     }
 
-    // Pricing / Tariff / Payment Details -> Collect & show live matching package & payment data
-    if (/(price|pricing|tariff|cost|rate|rates|fee|fees|budget|payment|pay|inr|usd|rupee|dollar|how much|charge|charges|billing|advance|milestone|விலை|கட்டணம்|பேமெண்ட்|எவ்வளவு)/.test(q)) {
-      const { matched, isSpecific } = matchTariffItems(userText);
-      const text = isSpecific
+    // Pricing / Tariff / Hourly / Payment Details -> Collect & show live matching package & payment data
+    if (/(price|pricing|tariff|cost|rate|rates|fee|fees|budget|payment|pay|inr|usd|rupee|dollar|how much|charge|charges|billing|advance|milestone|hour|hourly|per\s*hr|per\s*hour|hourly\s*basis|\$25|மணி|விலை|கட்டணம்|பேமெண்ட்|எவ்வளவு)/.test(q)) {
+      const { matched, isSpecific, isHourly } = matchTariffItems(userText);
+      const text = isHourly
         ? (ta
-            ? 'உங்கள் தேவைக்குப் பொருத்தமான **VAVA Harmonic Labs** கட்டணம் மற்றும் பேமெண்ட் விவரங்கள் கீழே உள்ளன (விலைப்பட்டியல் பிரிவிலிருந்து நேரடியாக எடுக்கப்பட்டது):'
-            : 'Here are the exact **VAVA Harmonic Labs** rate & payment details matching your request (pulled live from the Freelance Tariff):')
-        : (ta
-            ? '**VAVA Harmonic Labs** முழு கட்டண விவரங்கள் (India INR & Global USD) மற்றும் பேமெண்ட் விதிமுறைகள் கீழே உள்ளன. குறிப்பிட்ட சேவையைத் தேர்வு செய்ய கீழேயுள்ள பொத்தான்களை அழுத்தலாம்:'
-            : "Here are Sakthivel's published **VAVA Harmonic Labs** rates (INR & USD), turnaround times & milestone payment terms. Tap any category below to filter or request a quote:");
+            ? 'ஆம் — எந்தவொரு ப்ராஜெக்ட்டுக்கும் (Design, Presentation, Typesetting அல்லது Web App) நெகிழ்வான **மணிநேரக் கட்டணம் ($25 / hr)** அடிப்படையில் பணியாற்றத் தயார். விவரங்கள் கீழே:'
+            : 'Yes! Sakthivel works on a flexible **hourly basis at $25 / hr** for **any project** (Graphic & Brand Design, Executive Presentations, Typesetting, UI/UX Updates, or Web Apps). Here are the hourly details & payment terms:')
+        : isSpecific
+          ? (ta
+              ? 'உங்கள் தேவைக்குப் பொருத்தமான **VAVA Harmonic Labs** கட்டணம் மற்றும் பேமெண்ட் விவரங்கள் கீழே உள்ளன (விலைப்பட்டியல் பிரிவிலிருந்து நேரடியாக எடுக்கப்பட்டது):'
+              : 'Here are the exact **VAVA Harmonic Labs** rate & payment details matching your request (pulled live from the Freelance Tariff):')
+          : (ta
+              ? '**VAVA Harmonic Labs** முழு கட்டண விவரங்கள் ($25/hr மணிநேரக் கட்டணம் உட்பட) மற்றும் பேமெண்ட் விதிமுறைகள் கீழே உள்ளன:'
+              : "Here are Sakthivel's published **VAVA Harmonic Labs** rates (including **$25 / hr** hourly basis for any project), turnaround times & milestone payment terms:");
       return {
         text,
-        rateCard: { items: matched, isSpecific },
+        rateCard: { items: matched, isSpecific, isHourly },
         chips: isSpecific ? ['Get a Project Quote', 'View All Price Details'] : PRICE_FILTER_CHIPS,
       };
     }
@@ -681,18 +690,21 @@
       const card = document.createElement('div');
       card.className = 'vh-rate-card';
       const itemsHtml = rateCard.items
-        .map(
-          (item) => `
+        .map((item) => {
+          const isHourlyItem = item.usd === '$25 / hr' || item.title.toLowerCase().includes('hourly');
+          const badgesHtml = isHourlyItem
+            ? `<span class="vh-rate-badge">Hourly Rate: $25 / hr (Any Project)</span>
+               <span class="vh-rate-badge is-muted">⏱ ${escapeHtml(item.turnaround)}</span>`
+            : `<span class="vh-rate-badge">India: ${escapeHtml(item.inr)}</span>
+               <span class="vh-rate-badge">Global: ${escapeHtml(item.usd)}</span>
+               <span class="vh-rate-badge is-muted">⏱ ${escapeHtml(item.turnaround)}</span>`;
+          return `
           <div class="vh-rate-item">
             <p class="vh-rate-item-title">${escapeHtml(item.title)}</p>
             ${item.desc ? `<p class="vh-rate-item-desc">${escapeHtml(item.desc)}</p>` : ''}
-            <div class="vh-rate-metrics">
-              <span class="vh-rate-badge">India: ${escapeHtml(item.inr)}</span>
-              <span class="vh-rate-badge">Global: ${escapeHtml(item.usd)}</span>
-              <span class="vh-rate-badge is-muted">⏱ ${escapeHtml(item.turnaround)}</span>
-            </div>
-          </div>`
-        )
+            <div class="vh-rate-metrics">${badgesHtml}</div>
+          </div>`;
+        })
         .join('');
 
       card.innerHTML = `
