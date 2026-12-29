@@ -24,6 +24,65 @@ const SERVICE_OPTIONS = [
   'Web Prototype',
 ];
 
+const TARIFF_ITEMS = [
+  {
+    title: 'Custom Interactive Web App / MVP Prototype',
+    turnaround: '3 – 5 Days',
+    inr: '₹12,000 – ₹25,000',
+    usd: '$180 – $350',
+    keywords: ['web', 'app', 'mvp', 'pwa', 'prototype', 'interactive', 'tool'],
+  },
+  {
+    title: 'UI/UX Redesign & Frontend Polishing',
+    turnaround: '2 – 4 Days',
+    inr: '₹8,000 – ₹18,000',
+    usd: '$120 – $250',
+    keywords: ['ui', 'ux', 'redesign', 'polish', 'frontend', 'responsive'],
+  },
+  {
+    title: 'Google Sheets / Drive Workflow Web Portal',
+    turnaround: '3 – 5 Days',
+    inr: '₹10,000 – ₹20,000',
+    usd: '$150 – $300',
+    keywords: ['sheet', 'sheets', 'drive', 'portal', 'dashboard', 'workflow'],
+  },
+  {
+    title: 'Landing Page & Portfolio Website',
+    turnaround: '2 – 3 Days',
+    inr: '₹7,500 – ₹15,000',
+    usd: '$100 – $220',
+    keywords: ['landing', 'portfolio', 'website', 'site'],
+  },
+  {
+    title: 'Executive Pitch Deck / Corporate Presentation',
+    turnaround: '2 – 4 Days',
+    inr: '₹8,000 – ₹16,000',
+    usd: '$120 – $240',
+    keywords: ['pitch', 'deck', 'presentation', 'ppt', 'powerpoint', 'slide'],
+  },
+  {
+    title: 'Brand Identity & Collateral Kit',
+    turnaround: '4 – 6 Days',
+    inr: '₹10,000 – ₹22,000',
+    usd: '$150 – $320',
+    keywords: ['brand', 'logo', 'identity', 'flyer', 'poster', 'banner', 'graphic'],
+  },
+  {
+    title: 'Editorial Report & Print Document Layout',
+    turnaround: '3 – 5 Days',
+    inr: '₹9,000 – ₹18,000',
+    usd: '$140 – $260',
+    keywords: ['editorial', 'report', 'print', 'brochure', 'catalog', 'typesetting'],
+  },
+  {
+    title: 'Hourly Design & Technical Consultation',
+    turnaround: 'Flexible',
+    inr: '₹1,200 / hr',
+    usd: '$20 / hr',
+    keywords: ['hour', 'hourly', 'consult', 'retainer', 'support'],
+  },
+];
+
 const WIDGET_STYLES = `
 .vh-agent-root {
   --vh-bg: #0b0f17;
@@ -130,7 +189,14 @@ const WIDGET_STYLES = `
   background: var(--vh-accent-soft); color: #fdba74; font-family: inherit; font-size: 0.76rem; font-weight: 600; cursor: pointer;
 }
 .vh-quick-btn:hover { background: var(--vh-accent); color: #fff; border-color: var(--vh-accent); }
-.vh-summary-card { width: 100%; padding: 0.85rem; border-radius: 10px; background: #0d1421; border: 1px solid var(--vh-border-strong); }
+.vh-summary-card, .vh-rate-card { width: 100%; padding: 0.85rem; border-radius: 10px; background: #0d1421; border: 1px solid var(--vh-border-strong); }
+.vh-rate-list { display: grid; gap: 0.52rem; margin-bottom: 0.65rem; }
+.vh-rate-item { padding: 0.58rem 0.68rem; border-radius: 8px; background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(255, 255, 255, 0.08); }
+.vh-rate-item-title { margin: 0 0 0.28rem; font-size: 0.8rem; font-weight: 700; color: #fff; }
+.vh-rate-metrics { display: flex; flex-wrap: wrap; gap: 0.35rem; }
+.vh-rate-badge { display: inline-flex; padding: 0.18rem 0.48rem; border-radius: 5px; background: rgba(249, 115, 22, 0.14); color: #fdba74; font-size: 0.71rem; font-weight: 700; }
+.vh-rate-badge.is-muted { background: rgba(255, 255, 255, 0.07); color: #cbd5e1; font-weight: 600; }
+.vh-billing-box { padding: 0.52rem 0.65rem; margin-bottom: 0.7rem; border-radius: 7px; background: rgba(255, 255, 255, 0.03); border-left: 2px solid var(--vh-accent); font-size: 0.72rem; color: #cbd5e1; }
 .vh-summary-eyebrow { margin: 0 0 0.45rem; font-size: 0.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: #fb923c; }
 .vh-summary-grid { display: grid; gap: 0.42rem; margin-bottom: 0.75rem; }
 .vh-summary-row { display: grid; font-size: 0.79rem; }
@@ -327,11 +393,20 @@ export default function PortfolioAgent({ config = {} }) {
     }
 
     setLeadStep(null);
-    if (/(quote|price|pricing|cost|rate|budget|hire|contact|விலை|தொடர்பு)/.test(q)) {
-      const hasPrice = /(price|pricing|cost|rate|budget|விலை)/.test(q);
+    if (/(price|pricing|tariff|cost|rate|rates|fee|budget|payment|how much|charge|billing|விலை|கட்டணம்|பேமெண்ட்)/.test(q)) {
+      const matched = TARIFF_ITEMS.filter((it) => it.keywords.some((kw) => q.includes(kw)));
+      const showItems = matched.length > 0 ? matched.slice(0, 3) : TARIFF_ITEMS;
+      return {
+        text: 'Here are the matching **VAVA Harmonic Labs** tariff & payment details:',
+        rateItems: showItems,
+        chips: ['Get a Project Quote', 'Explore Services'],
+      };
+    }
+
+    if (/(quote|hire|contact|தொடர்பு)/.test(q)) {
       setLeadStep('nameBrand');
       return {
-        text: `${hasPrice ? 'Quotes depend on project scope and timeline rather than fixed pricing.\n\n' : ''}Let's prepare your custom quote in 4 quick steps.\n\n1/4: What is your **Name & Company/Brand**?`,
+        text: "Let's prepare your custom quote in 4 quick steps.\n\n1/4: What is your **Name & Company/Brand**?",
       };
     }
 
@@ -450,6 +525,26 @@ export default function PortfolioAgent({ config = {} }) {
                 <div className="vh-msg-bubble">
                   <MessageContent text={m.text} />
                 </div>
+                {m.rateItems && (
+                  <div className="vh-rate-card">
+                    <p className="vh-summary-eyebrow">Tariff &amp; Payment Details</p>
+                    <div className="vh-rate-list">
+                      {m.rateItems.map((it) => (
+                        <div key={it.title} className="vh-rate-item">
+                          <p className="vh-rate-item-title">{it.title}</p>
+                          <div className="vh-rate-metrics">
+                            <span className="vh-rate-badge">India: {it.inr}</span>
+                            <span className="vh-rate-badge">Global: {it.usd}</span>
+                            <span className="vh-rate-badge is-muted">⏱ {it.turnaround}</span>
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                    <div className="vh-billing-box">
+                      <strong>Payment Terms:</strong> 50% advance upon scope approval; 50% upon final review. Includes 2 revisions.
+                    </div>
+                  </div>
+                )}
                 {m.summary && (
                   <div className="vh-summary-card">
                     <p className="vh-summary-eyebrow">Project Inquiry Ready</p>

@@ -23,6 +23,149 @@
     'Web Prototype',
   ];
 
+  const PRICE_FILTER_CHIPS = [
+    'Web App / MVP Price',
+    'Landing Page Price',
+    'Pitch Deck Price',
+    'Brand / Logo Kit Price',
+    'Brochure / Print Price',
+    'Google Sheets Portal Price',
+    'Hourly Rate',
+    'Get a Project Quote',
+  ];
+
+  const FALLBACK_TARIFF = [
+    {
+      category: 'Web Applications & Interactive Prototypes',
+      title: 'Custom Interactive Web App / MVP Prototype',
+      desc: 'Single-purpose functional web app (calculators, tools, booking forms) deployed live.',
+      turnaround: '3 – 5 Days',
+      inr: '₹12,000 – ₹25,000',
+      usd: '$180 – $350',
+      quoteService: 'Web Prototype',
+      keywords: ['web', 'app', 'mvp', 'pwa', 'prototype', 'interactive', 'tool', 'calculator', 'booking', 'tamil', 'ஆப்', 'செயலி'],
+    },
+    {
+      category: 'Web Applications & Interactive Prototypes',
+      title: 'UI/UX Redesign & Frontend Polishing',
+      desc: 'Visual overhaul fixing typography, colors, layout alignment & mobile responsiveness.',
+      turnaround: '2 – 4 Days',
+      inr: '₹8,000 – ₹18,000',
+      usd: '$120 – $250',
+      quoteService: 'Web Prototype',
+      keywords: ['ui', 'ux', 'redesign', 'polish', 'frontend', 'responsive', 'fix', 'overhaul'],
+    },
+    {
+      category: 'Web Applications & Interactive Prototypes',
+      title: 'Google Sheets / Drive Workflow Web Portal',
+      desc: 'Custom data-entry frontends, automated report generators & Google Workspace dashboards.',
+      turnaround: '3 – 5 Days',
+      inr: '₹10,000 – ₹20,000',
+      usd: '$150 – $300',
+      quoteService: 'Web Prototype',
+      keywords: ['sheet', 'sheets', 'drive', 'portal', 'dashboard', 'workflow', 'crm', 'billing', 'inventory', 'attendance'],
+    },
+    {
+      category: 'Web Applications & Interactive Prototypes',
+      title: 'Landing Page & Portfolio Website',
+      desc: 'High-clarity responsive website with custom visual assets, fast loading & domain setup.',
+      turnaround: '2 – 3 Days',
+      inr: '₹7,500 – ₹15,000',
+      usd: '$100 – $220',
+      quoteService: 'Web Prototype',
+      keywords: ['landing', 'portfolio', 'website', 'site', 'web page', 'வெப்சைட்', 'இணையதளம்'],
+    },
+    {
+      category: 'Presentation & Visual Communication Design',
+      title: 'Executive Pitch Deck / Corporate Presentation',
+      desc: '12–20 custom slides (PowerPoint, Google Slides or interactive deck) with data visualization.',
+      turnaround: '2 – 4 Days',
+      inr: '₹8,000 – ₹16,000',
+      usd: '$120 – $240',
+      quoteService: 'Presentation',
+      keywords: ['pitch', 'deck', 'presentation', 'ppt', 'powerpoint', 'slide', 'slides', 'executive', 'ப்ரசன்டேஷன்'],
+    },
+    {
+      category: 'Presentation & Visual Communication Design',
+      title: 'Brand Identity & Collateral Kit',
+      desc: 'Primary logo mark, typography system, colors, social templates & stationery guidelines.',
+      turnaround: '4 – 6 Days',
+      inr: '₹10,000 – ₹22,000',
+      usd: '$150 – $320',
+      quoteService: 'Graphic & Brand',
+      keywords: ['brand', 'logo', 'identity', 'flyer', 'poster', 'banner', 'collateral', 'graphic', 'social', 'லோகோ', 'போஸ்டர்'],
+    },
+    {
+      category: 'Presentation & Visual Communication Design',
+      title: 'Editorial Report & Print Document Layout',
+      desc: 'Multi-page whitepapers, brochures, catalogs & training manuals ready for print.',
+      turnaround: '3 – 5 Days',
+      inr: '₹9,000 – ₹18,000',
+      usd: '$140 – $260',
+      quoteService: 'Typesetting & Print',
+      keywords: ['editorial', 'report', 'print', 'brochure', 'catalog', 'typesetting', 'whitepaper', 'manual', 'pdf', 'book', 'அச்சு'],
+    },
+    {
+      category: 'Presentation & Visual Communication Design',
+      title: 'Hourly Design & Technical Consultation',
+      desc: 'On-demand UI troubleshooting, rapid prototype updates, deck cleanup or retainer support.',
+      turnaround: 'Flexible',
+      inr: '₹1,200 / hr',
+      usd: '$20 / hr',
+      quoteService: 'Presentation',
+      keywords: ['hour', 'hourly', 'consult', 'consultation', 'retainer', 'support', 'quick fix', 'மணி'],
+    },
+  ];
+
+  const TARIFF_PDF_URL = 'https://drive.google.com/file/d/1RaxpRzxiZ1NDX5hy2RaoQG9SCMxq6qWG/view';
+
+  function collectLiveTariffItems() {
+    const rows = document.querySelectorAll('#tariff .tariff-table tbody tr');
+    if (!rows || rows.length === 0) return FALLBACK_TARIFF;
+    const collected = [];
+    rows.forEach((row) => {
+      const title = row.querySelector('td:first-child strong')?.textContent?.trim();
+      const desc = row.querySelector('td:first-child span')?.textContent?.trim() || '';
+      const turnaround = row.querySelector('td[data-label="Turnaround"]')?.textContent?.trim() || '';
+      const inr = row.querySelector('td[data-label="India (INR)"]')?.textContent?.trim() || '';
+      const usd = row.querySelector('td[data-label="Global (USD)"]')?.textContent?.trim() || '';
+      if (!title || !inr) return;
+      const fallbackMeta = FALLBACK_TARIFF.find((f) => f.title.toLowerCase() === title.toLowerCase());
+      collected.push({
+        category: fallbackMeta ? fallbackMeta.category : 'Service Tariff',
+        title,
+        desc,
+        turnaround,
+        inr,
+        usd,
+        quoteService: fallbackMeta ? fallbackMeta.quoteService : 'Web Prototype',
+        keywords: fallbackMeta ? fallbackMeta.keywords : title.toLowerCase().split(/\s+/),
+      });
+    });
+    return collected.length > 0 ? collected : FALLBACK_TARIFF;
+  }
+
+  function matchTariffItems(queryText) {
+    const items = collectLiveTariffItems();
+    const q = (queryText || '').toLowerCase();
+    const scored = items
+      .map((item) => {
+        let score = 0;
+        item.keywords.forEach((kw) => {
+          if (q.includes(kw)) score += kw.length >= 5 ? 3 : 2;
+        });
+        if (q.includes(item.title.toLowerCase())) score += 5;
+        return { item, score };
+      })
+      .filter((entry) => entry.score > 0)
+      .sort((a, b) => b.score - a.score);
+
+    if (scored.length > 0) {
+      return { matched: scored.slice(0, 3).map((s) => s.item), isSpecific: true };
+    }
+    return { matched: items, isSpecific: false };
+  }
+
   const state = {
     open: false,
     busy: false,
@@ -128,18 +271,30 @@
   }
 
   function parseLeadTag(text) {
-    const match = text.match(/\[\[LEAD_SUMMARY\]\]([\s\S]*?)\[\[\/LEAD_SUMMARY\]\]/);
-    if (!match) return { cleanText: text, summary: null };
-    const cleanText = text.replace(match[0], '').trim();
-    try {
-      const parsed = JSON.parse(match[1]);
-      if (parsed && parsed.nameBrand && parsed.contact) {
-        return { cleanText, summary: parsed };
+    let cleanText = text;
+    let summary = null;
+    let rateQuery = null;
+
+    const leadMatch = cleanText.match(/\[\[LEAD_SUMMARY\]\]([\s\S]*?)\[\[\/LEAD_SUMMARY\]\]/);
+    if (leadMatch) {
+      cleanText = cleanText.replace(leadMatch[0], '').trim();
+      try {
+        const parsed = JSON.parse(leadMatch[1]);
+        if (parsed && parsed.nameBrand && parsed.contact) {
+          summary = parsed;
+        }
+      } catch {
+        // Ignore malformed tag
       }
-    } catch {
-      // Ignore malformed tag
     }
-    return { cleanText, summary: null };
+
+    const rateMatch = cleanText.match(/\[\[RATE_QUERY\]\]([\s\S]*?)\[\[\/RATE_QUERY\]\]/);
+    if (rateMatch) {
+      cleanText = cleanText.replace(rateMatch[0], '').trim();
+      rateQuery = rateMatch[1].trim();
+    }
+
+    return { cleanText, summary, rateQuery };
   }
 
   function getWelcomeMessage() {
@@ -156,22 +311,26 @@
     state.lead = { nameBrand: '', service: '', scopeTimeline: '', contact: '' };
   }
 
-  function startLeadCapture(lang, pricingHint = false) {
+  function startLeadCapture(lang, preselectedService = '') {
+    if (preselectedService) {
+      state.leadStep = 'nameBrand';
+      state.lead = { nameBrand: '', service: preselectedService, scopeTimeline: '', contact: '' };
+      return {
+        text:
+          lang === 'ta'
+            ? `**${preselectedService}** சேவைக்கு தனிப்பயன் மதிப்பீடு தயார் செய்யலாம்.\n\n1/3: உங்கள் **பெயர் மற்றும் நிறுவனம் / பிராண்ட் பெயர்** என்ன?`
+            : `Great choice — let's prepare a custom quote for **${preselectedService}**.\n\n1/3: May I have your **Name & Company/Brand**?`,
+      };
+    }
     state.leadStep = 'nameBrand';
     state.lead = { nameBrand: '', service: '', scopeTimeline: '', contact: '' };
     if (lang === 'ta') {
-      const note = pricingHint
-        ? 'திட்டத்தின் தேவை மற்றும் கால அளவைப் பொறுத்தே கட்டணம் அமையும் — நிலையான விலைப்பட்டியல் இல்லை.\n\n'
-        : '';
       return {
-        text: `${note}உங்களுக்கான தனிப்பயன் மதிப்பீடு (Custom Quote) தயார் செய்ய 4 சிறிய விவரங்கள் போதும்.\n\n1/4: உங்கள் **பெயர் மற்றும் நிறுவனம் / பிராண்ட் பெயர்** என்ன?`,
+        text: 'உங்களுக்கான தனிப்பயன் மதிப்பீடு (Custom Quote) தயார் செய்ய 4 சிறிய விவரங்கள் போதும்.\n\n1/4: உங்கள் **பெயர் மற்றும் நிறுவனம் / பிராண்ட் பெயர்** என்ன?',
       };
     }
-    const note = pricingHint
-      ? 'Quotes are tailored to your exact project scope and timeline rather than fixed rates.\n\n'
-      : '';
     return {
-      text: `${note}I'd love to set up a custom quote with Sakthivel in 4 quick steps.\n\n1/4: May I have your **Name & Company/Brand**?`,
+      text: "I'd love to set up a custom quote with Sakthivel in 4 quick steps.\n\n1/4: May I have your **Name & Company/Brand**?",
     };
   }
 
@@ -189,10 +348,18 @@
 
     if (state.leadStep === 'nameBrand') {
       state.lead.nameBrand = clean;
+      if (state.lead.service) {
+        state.leadStep = 'scopeTimeline';
+        return {
+          text: ta
+            ? `நன்றி **${clean}**! (**${state.lead.service}**)\n\n2/3: உங்கள் **திட்டத்தின் சுருக்கம் மற்றும் எதிர்பார்க்கும் கால அளவு (Timeline)** என்ன?`
+            : `Nice to meet you, **${clean}**! (**${state.lead.service}**)\n\n2/3: Please share a **brief project scope & expected timeline**.`,
+        };
+      }
       state.leadStep = 'service';
       return {
         text: ta
-          ? `நன்றி **${clean}**! \n\n2/4: எந்த சேவை தேவைப்படுகிறது? கீழே தேர்வு செய்யவும் அல்லது தட்டச்சு செய்யவும்:`
+          ? `நன்றி **${clean}**!\n\n2/4: எந்த சேவை தேவைப்படுகிறது? கீழே தேர்வு செய்யவும் அல்லது தட்டச்சு செய்யவும்:`
           : `Nice to meet you, **${clean}**!\n\n2/4: Which **service** do you need? Tap an option or type it below:`,
         chips: SERVICE_OPTIONS,
       };
@@ -248,10 +415,34 @@
       resetLeadFlow();
     }
 
-    // Lead Capture / Pricing / Hiring triggers
-    if (/(quote|price|pricing|cost|rate|budget|hire|start a project|contact|book|விளக்கம்|விலை|தொடர்பு|வேலை|திட்டம்)/.test(q)) {
-      const hasPricingWord = /(price|pricing|cost|rate|budget|விலை)/.test(q);
-      return startLeadCapture(state.lang, hasPricingWord);
+    // Pricing / Tariff / Payment Details -> Collect & show live matching package & payment data
+    if (/(price|pricing|tariff|cost|rate|rates|fee|fees|budget|payment|pay|inr|usd|rupee|dollar|how much|charge|charges|billing|advance|milestone|விலை|கட்டணம்|பேமெண்ட்|எவ்வளவு)/.test(q)) {
+      const { matched, isSpecific } = matchTariffItems(userText);
+      const text = isSpecific
+        ? (ta
+            ? 'உங்கள் தேவைக்குப் பொருத்தமான **VAVA Harmonic Labs** கட்டணம் மற்றும் பேமெண்ட் விவரங்கள் கீழே உள்ளன (விலைப்பட்டியல் பிரிவிலிருந்து நேரடியாக எடுக்கப்பட்டது):'
+            : 'Here are the exact **VAVA Harmonic Labs** rate & payment details matching your request (pulled live from the Freelance Tariff):')
+        : (ta
+            ? '**VAVA Harmonic Labs** முழு கட்டண விவரங்கள் (India INR & Global USD) மற்றும் பேமெண்ட் விதிமுறைகள் கீழே உள்ளன. குறிப்பிட்ட சேவையைத் தேர்வு செய்ய கீழேயுள்ள பொத்தான்களை அழுத்தலாம்:'
+            : "Here are Sakthivel's published **VAVA Harmonic Labs** rates (INR & USD), turnaround times & milestone payment terms. Tap any category below to filter or request a quote:");
+      return {
+        text,
+        rateCard: { items: matched, isSpecific },
+        chips: isSpecific ? ['Get a Project Quote', 'View All Price Details'] : PRICE_FILTER_CHIPS,
+      };
+    }
+
+    if (/^view all price details$/i.test(userText.trim())) {
+      return {
+        text: "Here are all published **VAVA Harmonic Labs** packages, INR/USD pricing & billing terms:",
+        rateCard: { items: collectLiveTariffItems(), isSpecific: false },
+        chips: PRICE_FILTER_CHIPS,
+      };
+    }
+
+    // Lead Capture / Hiring / Quote triggers
+    if (/(quote|hire|start a project|contact|book|தொடர்பு|வேலை|திட்டம்)/.test(q)) {
+      return startLeadCapture(state.lang);
     }
 
     // Services
@@ -361,8 +552,14 @@
         return null;
       }
 
-      const { cleanText, summary } = parseLeadTag(data.reply);
+      const { cleanText, summary, rateQuery } = parseLeadTag(data.reply);
       if (summary) logLeadToSheets(summary);
+
+      let rateCard = null;
+      if (rateQuery) {
+        const { matched, isSpecific } = matchTariffItems(rateQuery === 'all' ? '' : `${userText} ${rateQuery}`);
+        rateCard = { items: matched, isSpecific };
+      }
 
       const lowerReply = cleanText.toLowerCase();
       let chips;
@@ -370,8 +567,10 @@
         chips = SERVICE_OPTIONS;
       } else if (summary) {
         chips = ['Explore Services', 'View Portfolio Projects'];
+      } else if (rateCard) {
+        chips = rateCard.isSpecific ? ['Get a Project Quote', 'View All Price Details'] : PRICE_FILTER_CHIPS;
       }
-      return { text: cleanText, summary, chips };
+      return { text: cleanText, summary, rateCard, chips };
     } catch {
       return null;
     }
@@ -478,6 +677,48 @@
       return card;
     }
 
+    function createRateCardElement(rateCard) {
+      const card = document.createElement('div');
+      card.className = 'vh-rate-card';
+      const itemsHtml = rateCard.items
+        .map(
+          (item) => `
+          <div class="vh-rate-item">
+            <p class="vh-rate-item-title">${escapeHtml(item.title)}</p>
+            ${item.desc ? `<p class="vh-rate-item-desc">${escapeHtml(item.desc)}</p>` : ''}
+            <div class="vh-rate-metrics">
+              <span class="vh-rate-badge">India: ${escapeHtml(item.inr)}</span>
+              <span class="vh-rate-badge">Global: ${escapeHtml(item.usd)}</span>
+              <span class="vh-rate-badge is-muted">⏱ ${escapeHtml(item.turnaround)}</span>
+            </div>
+          </div>`
+        )
+        .join('');
+
+      card.innerHTML = `
+        <p class="vh-summary-eyebrow">Tariff &amp; Payment Details</p>
+        <div class="vh-rate-list">${itemsHtml}</div>
+        <div class="vh-billing-box">
+          <strong>Payment Terms:</strong> 50% advance upon scope approval; 50% upon final review prior to handover. Includes 2 revision rounds &amp; free Vercel/GitHub setup.
+        </div>
+        <div class="vh-summary-actions">
+          <button type="button" class="vh-action-primary vh-book-quote-btn">Book Custom Quote</button>
+          <a class="vh-action-secondary" href="${TARIFF_PDF_URL}" target="_blank" rel="noopener noreferrer">Tariff PDF ↗</a>
+        </div>
+      `;
+
+      const quoteBtn = card.querySelector('.vh-book-quote-btn');
+      quoteBtn.addEventListener('click', () => {
+        const preService = rateCard.isSpecific && rateCard.items[0] ? rateCard.items[0].quoteService : '';
+        const promptReply = startLeadCapture(state.lang, preService);
+        state.history.push({ role: 'user', text: preService ? `Quote for ${rateCard.items[0].title}` : 'Get a Project Quote' });
+        state.history.push({ role: 'bot', text: promptReply.text, chips: promptReply.chips });
+        renderMessages();
+        input.focus();
+      });
+      return card;
+    }
+
     function renderMessages() {
       msgWrap.innerHTML = '';
       state.history.forEach((item, idx) => {
@@ -488,6 +729,10 @@
         bubble.className = 'vh-msg-bubble';
         bubble.innerHTML = item.role === 'user' ? `<p>${escapeHtml(item.text)}</p>` : formatRichText(item.text);
         row.appendChild(bubble);
+
+        if (item.rateCard) {
+          row.appendChild(createRateCardElement(item.rateCard));
+        }
 
         if (item.summary) {
           row.appendChild(createSummaryElement(item.summary));
@@ -548,6 +793,7 @@
         text: reply.text,
         chips: reply.chips,
         summary: reply.summary || null,
+        rateCard: reply.rateCard || null,
       });
       renderMessages();
     }

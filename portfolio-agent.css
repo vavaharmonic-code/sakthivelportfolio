@@ -289,13 +289,80 @@
 }
 
 /* Inquiry Summary Card */
-.vh-summary-card {
+.vh-summary-card,
+.vh-rate-card {
   width: 100%;
   margin-top: 0.35rem;
   padding: 0.85rem;
   border-radius: 10px;
   background: #0d1421;
   border: 1px solid var(--vh-border-strong);
+}
+
+.vh-rate-list {
+  display: grid;
+  gap: 0.52rem;
+  margin-bottom: 0.65rem;
+}
+
+.vh-rate-item {
+  padding: 0.58rem 0.68rem;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.vh-rate-item-title {
+  margin: 0 0 0.25rem;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #ffffff;
+  line-height: 1.3;
+}
+
+.vh-rate-item-desc {
+  margin: 0 0 0.35rem;
+  font-size: 0.72rem;
+  color: var(--vh-muted);
+  line-height: 1.4;
+}
+
+.vh-rate-metrics {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.vh-rate-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.18rem 0.48rem;
+  border-radius: 5px;
+  background: rgba(249, 115, 22, 0.14);
+  color: #fdba74;
+  font-size: 0.71rem;
+  font-weight: 700;
+}
+
+.vh-rate-badge.is-muted {
+  background: rgba(255, 255, 255, 0.07);
+  color: #cbd5e1;
+  font-weight: 600;
+}
+
+.vh-billing-box {
+  padding: 0.52rem 0.65rem;
+  margin-bottom: 0.7rem;
+  border-radius: 7px;
+  background: rgba(255, 255, 255, 0.03);
+  border-left: 2px solid var(--vh-accent);
+  font-size: 0.72rem;
+  line-height: 1.45;
+  color: #cbd5e1;
+}
+
+.vh-billing-box strong {
+  color: #ffffff;
 }
 
 .vh-summary-eyebrow {
