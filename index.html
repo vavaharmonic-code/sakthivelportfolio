@@ -5,6 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Sakthivel G — Senior Graphic Designer / App Developer</title>
   <meta name="description" content="Portfolio of Sakthivel G — Senior Graphic Designer / App Developer, creator of Sithirai Tamil Calendar, Kathai Ulagam, and Tamil Isai Mazhai." />
+  <meta name="theme-color" content="#0A54B8" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Sakthivel G" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" type="image/png" sizes="192x192" href="assets/app-icon-192.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Tamil:wght@400;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -120,6 +127,10 @@
       </nav>
 
       <div class="nav-actions">
+        <button id="install-portfolio-btn" class="nav-download-btn" type="button" title="Install Portfolio App" aria-label="Download App">
+          <img class="nav-app-avatar" src="assets/app-icon-192.png" alt="" width="20" height="20" aria-hidden="true" />
+          <span>Download App</span>
+        </button>
         <button id="theme-toggle" class="icon-btn" type="button" title="Switch Light / Dark" aria-label="Switch theme">
           <svg class="sun-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
             <circle cx="12" cy="12" r="4"></circle>
@@ -191,6 +202,7 @@
     <a href="#tariff">Freelance Tariff</a>
     <a href="#contact">Contact</a>
     <a href="assets/Sakthivel_G_Resume.png" download="Sakthivel_G_Resume.png" class="mobile-resume-link">Resume (Download PNG)</a>
+    <button id="mobile-install-btn" class="mobile-install-btn" type="button">Download App (Home Screen)</button>
   </div>
 
   <main id="top">
@@ -1086,6 +1098,10 @@
       <button class="modal-close" type="button" data-close-modal aria-label="Close">✕</button>
       <p class="eyebrow">Install Web App</p>
       <h3 id="dl-title">App</h3>
+      <div id="dl-app-icon-wrap" class="dl-app-icon-wrap" hidden>
+        <img id="dl-app-icon" src="assets/app-icon-192.png" alt="Home Screen App Logo" width="78" height="78" />
+        <span>Home Screen App Icon</span>
+      </div>
       <div class="qr-box">
         <img id="dl-qr" src="" alt="QR Code" width="176" height="176" />
         <p>Scan with your phone camera</p>

@@ -1,0 +1,30 @@
+{
+  "name": "Sakthivel G — Portfolio & Studio",
+  "short_name": "Sakthivel G",
+  "description": "Senior Graphic Designer / App Developer · VAVA Harmonic Labs",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#E6E6E6",
+  "theme_color": "#0A54B8",
+  "icons": [
+    {
+      "src": "/assets/app-icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/assets/app-icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/assets/app-icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

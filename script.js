@@ -358,34 +358,102 @@
     }
   });
 
-  // Download / Install Modal
+  // Download / Install Modal & Portfolio PWA Install
   const dlModal = document.getElementById('download-modal');
   const dlTitle = document.getElementById('dl-title');
+  const dlAppIconWrap = document.getElementById('dl-app-icon-wrap');
   const dlQr = document.getElementById('dl-qr');
   const dlDeviceTip = document.getElementById('dl-device-tip');
   const dlNotes = document.getElementById('dl-notes');
   const dlOpenLink = document.getElementById('dl-open-link');
   const dlCopyBtn = document.getElementById('dl-copy-btn');
+  const installPortfolioBtn = document.getElementById('install-portfolio-btn');
+  const mobileInstallBtn = document.getElementById('mobile-install-btn');
   let activeUrl = '';
+  let deferredInstallPrompt = null;
 
-  function getDeviceInstallTip() {
+  if ('serviceWorker' in navigator && /^https?:$/.test(window.location.protocol)) {
+    navigator.serviceWorker.register('/sw.js').catch(() => {});
+  }
+
+  window.addEventListener('beforeinstallprompt', (e) => {
+    e.preventDefault();
+    deferredInstallPrompt = e;
+  });
+
+  window.addEventListener('appinstalled', () => {
+    deferredInstallPrompt = null;
+    closeAllModals();
+    showToast('App installed! Sakthivel G added to your home screen.');
+  });
+
+  function getDeviceInstallTip(isSelfPortfolio = false) {
     const ua = navigator.userAgent || '';
     if (/iPhone|iPad|iPod/i.test(ua)) {
-      return 'On iPhone/iPad: open the app in Safari, tap Share ↑, then tap "Add to Home Screen".';
+      return isSelfPortfolio
+        ? 'On iPhone/iPad Safari: tap the Share button ↑, then tap "Add to Home Screen" to save Sakthivel G with his photo logo.'
+        : 'On iPhone/iPad: open the app in Safari, tap Share ↑, then tap "Add to Home Screen".';
     }
     if (/Android/i.test(ua)) {
-      return 'On Android: tap "Open & Install ↗" below, then tap the app\'s Install button or Chrome menu ⋮ → "Install app".';
+      return isSelfPortfolio
+        ? 'On Android Chrome: tap the browser menu ⋮ → "Install app" or "Add to Home screen" to add Sakthivel G to your home screen.'
+        : 'On Android: tap "Open & Install ↗" below, then tap the app\'s Install button or Chrome menu ⋮ → "Install app".';
     }
-    return 'On Desktop Chrome/Edge: click "Open & Install ↗" and click the install icon in the address bar, or scan the QR code for mobile.';
+    return isSelfPortfolio
+      ? 'On Desktop Chrome/Edge: click the Install icon in the address bar (or scan the QR code below on mobile) to add Sakthivel G to your home screen.'
+      : 'On Desktop Chrome/Edge: click "Open & Install ↗" and click the install icon in the address bar, or scan the QR code for mobile.';
   }
+
+  async function triggerPortfolioInstall() {
+    closeAllMenus({ dismissHover: true });
+    const isStandalone =
+      window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+
+    if (isStandalone) {
+      showToast('Sakthivel G app is already installed!');
+      return;
+    }
+
+    if (deferredInstallPrompt) {
+      try {
+        deferredInstallPrompt.prompt();
+        const choice = await deferredInstallPrompt.userChoice;
+        if (choice && choice.outcome === 'accepted') {
+          deferredInstallPrompt = null;
+          return;
+        }
+      } catch {
+        // Fall through to visual install modal
+      }
+    }
+
+    const portfolioUrl = /^https?:$/.test(window.location.protocol)
+      ? window.location.origin
+      : 'https://sakthivelg.vercel.app/';
+    activeUrl = portfolioUrl;
+    dlTitle.textContent = 'Sakthivel G — Portfolio App';
+    if (dlAppIconWrap) dlAppIconWrap.hidden = false;
+    if (dlDeviceTip) dlDeviceTip.textContent = getDeviceInstallTip(true);
+    dlNotes.textContent = 'Adds this portfolio directly to your home screen or desktop using Sakthivel G’s circular portrait logo.';
+    if (dlOpenLink) dlOpenLink.hidden = true;
+    dlQr.src = `https://api.qrserver.com/v1/create-qr-code/?size=176x176&data=${encodeURIComponent(portfolioUrl)}`;
+    openModal(dlModal);
+  }
+
+  installPortfolioBtn?.addEventListener('click', triggerPortfolioInstall);
+  mobileInstallBtn?.addEventListener('click', triggerPortfolioInstall);
 
   document.querySelectorAll('[data-download-url]').forEach((btn) => {
     btn.addEventListener('click', () => {
       activeUrl = btn.dataset.downloadUrl;
       dlTitle.textContent = btn.dataset.downloadTitle;
-      if (dlDeviceTip) dlDeviceTip.textContent = getDeviceInstallTip();
+      if (dlAppIconWrap) dlAppIconWrap.hidden = true;
+      if (dlOpenLink) {
+        dlOpenLink.hidden = false;
+        dlOpenLink.href = activeUrl;
+      }
+      if (dlDeviceTip) dlDeviceTip.textContent = getDeviceInstallTip(false);
       dlNotes.textContent = btn.dataset.downloadNotes;
-      dlOpenLink.href = activeUrl;
       dlQr.src = `https://api.qrserver.com/v1/create-qr-code/?size=176x176&data=${encodeURIComponent(activeUrl)}`;
       openModal(dlModal);
     });
