@@ -19,6 +19,37 @@
           <svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg>
           <span>Experience</span>
         </a>
+        <div class="nav-dropdown" id="nav-skills-dropdown">
+          <button id="tech-skills-btn" class="nav-drop-trigger" type="button" aria-expanded="false" aria-controls="tech-skills-menu">
+            <svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+            <span>Technical Skills</span>
+            <svg class="chev-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14" aria-hidden="true">
+              <path d="m6 9 6 6 6-6"></path>
+            </svg>
+          </button>
+          <div id="tech-skills-menu" class="nav-drop-menu nav-skills-menu" role="menu">
+            <div class="nav-skills-head">Core Design &amp; Production Stack</div>
+            <div class="nav-skills-pills">
+              <span>Adobe Illustrator</span>
+              <span>Adobe Photoshop</span>
+              <span>Adobe InDesign</span>
+              <span>Adobe After Effects</span>
+              <span>Adobe Acrobat Form Build</span>
+              <span>PowerPoint 360</span>
+              <span>Figma</span>
+              <span>Canva</span>
+              <span>Adobe XD</span>
+            </div>
+            <div class="nav-skills-ai">
+              <small>AI Tools</small>
+              <div class="nav-skills-pills is-ai">
+                <span>Google Antigravity</span>
+                <span>Claude</span>
+              </div>
+            </div>
+            <a href="#technical-skills" role="menuitem" class="nav-skills-jump" data-highlight-target="technical-skills">View in Experience Section ↓</a>
+          </div>
+        </div>
         <a href="#design">
           <svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/><path d="M2 2l7.586 7.586"/></svg>
           <span>Design Works</span>
@@ -111,6 +142,24 @@
 
   <div id="mobile-drawer" class="mobile-drawer" aria-hidden="true">
     <a href="#experience">Experience</a>
+    <div class="mobile-submenu" id="mobile-skills-submenu">
+      <button id="mobile-skills-toggle" class="mobile-sub-trigger" type="button" aria-expanded="false">
+        <span>Technical Skills</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16" aria-hidden="true">
+          <path d="m6 9 6 6 6-6"></path>
+        </svg>
+      </button>
+      <div id="mobile-skills-list" class="mobile-sub-list mobile-skills-list">
+        <a href="#technical-skills" data-highlight-target="technical-skills">
+          <strong>Design &amp; Creative Tools</strong>
+          <small>Adobe Illustrator · Adobe Photoshop · Adobe InDesign · Adobe After Effects · Adobe Acrobat Form Build · PowerPoint 360 · Figma · Canva · Adobe XD</small>
+        </a>
+        <a href="#technical-skills" data-highlight-target="technical-skills">
+          <strong>AI Tools</strong>
+          <small>Google Antigravity · Claude</small>
+        </a>
+      </div>
+    </div>
     <a href="#design">Design Works</a>
     <a href="#apps">Apps</a>
     <div class="mobile-submenu">
@@ -282,12 +331,29 @@
         </div>
 
         <div class="cv-meta-row reveal">
-          <div class="aside-card">
+          <div id="technical-skills" class="aside-card tech-skills-card">
             <div class="aside-head">
               <svg class="aside-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
-              <h3>Tools</h3>
+              <h3>Technical Skills</h3>
             </div>
-            <p class="simple-list">Adobe&nbsp;Creative&nbsp;Suite · Figma · PowerPoint&nbsp;360 · Claude · Google&nbsp;AI&nbsp;Studio · Antigravity</p>
+            <div class="skill-pills">
+              <span>Adobe Illustrator</span>
+              <span>Adobe Photoshop</span>
+              <span>Adobe InDesign</span>
+              <span>Adobe After Effects</span>
+              <span>Adobe Acrobat Form Build</span>
+              <span>PowerPoint 360</span>
+              <span>Figma</span>
+              <span>Canva</span>
+              <span>Adobe XD</span>
+            </div>
+            <div class="skill-ai-row">
+              <span class="skill-ai-label">AI Tools:</span>
+              <div class="skill-pills is-ai">
+                <span>Google Antigravity</span>
+                <span>Claude</span>
+              </div>
+            </div>
           </div>
 
           <div class="aside-card">

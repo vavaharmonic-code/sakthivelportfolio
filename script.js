@@ -12,18 +12,17 @@
   // Smooth scroll for in-page links positioned accurately below sticky header without #hash
   const mobileDrawer = document.getElementById('mobile-drawer');
   const mobileBtn = document.getElementById('mobile-menu-btn');
-  const navDropdown = document.querySelector('.nav-dropdown');
-  const navDropBtn = document.getElementById('what-i-build-btn');
-  const mobileBuildWrap = document.querySelector('.mobile-submenu');
-  const mobileBuildBtn = document.getElementById('mobile-build-toggle');
+  const navDropdowns = Array.from(document.querySelectorAll('.nav-dropdown'));
+  const mobileSubmenus = Array.from(document.querySelectorAll('.mobile-submenu'));
   let menuOpenScrollY = window.scrollY;
 
   function hasOpenMenus() {
     return Boolean(
       mobileDrawer?.classList.contains('open') ||
-      mobileBuildWrap?.classList.contains('open') ||
-      navDropdown?.classList.contains('open') ||
-      (navDropdown && !navDropdown.classList.contains('scroll-dismissed') && navDropdown.matches(':hover'))
+      mobileSubmenus.some((sub) => sub.classList.contains('open')) ||
+      navDropdowns.some(
+        (dd) => dd.classList.contains('open') || (!dd.classList.contains('scroll-dismissed') && dd.matches(':hover'))
+      )
     );
   }
 
@@ -33,17 +32,21 @@
       mobileDrawer.setAttribute('aria-hidden', 'true');
       mobileBtn?.setAttribute('aria-expanded', 'false');
     }
-    if (mobileBuildWrap?.classList.contains('open')) {
-      mobileBuildWrap.classList.remove('open');
-      mobileBuildBtn?.setAttribute('aria-expanded', 'false');
-    }
-    if (navDropdown?.classList.contains('open')) {
-      navDropdown.classList.remove('open');
-      navDropBtn?.setAttribute('aria-expanded', 'false');
-    }
-    if (dismissHover && navDropdown) {
-      navDropdown.classList.add('scroll-dismissed');
-    }
+    mobileSubmenus.forEach((sub) => {
+      if (sub.classList.contains('open')) {
+        sub.classList.remove('open');
+        sub.querySelector('.mobile-sub-trigger')?.setAttribute('aria-expanded', 'false');
+      }
+    });
+    navDropdowns.forEach((dd) => {
+      if (dd.classList.contains('open')) {
+        dd.classList.remove('open');
+        dd.querySelector('.nav-drop-trigger')?.setAttribute('aria-expanded', 'false');
+      }
+      if (dismissHover) {
+        dd.classList.add('scroll-dismissed');
+      }
+    });
   }
 
   function replaySectionTitle(sectionEl) {
@@ -58,40 +61,53 @@
   function scrollToElement(el) {
     const headerEl = document.querySelector('.site-header');
     const headerHeight = headerEl ? headerEl.getBoundingClientRect().height : 68;
-    const extraOffset = el.classList.contains('build-card') ? 16 : 0;
+    const extraOffset = el.classList.contains('build-card') || el.id === 'technical-skills' ? 16 : 0;
     const targetTop = el.getBoundingClientRect().top + window.scrollY - headerHeight - extraOffset;
     window.scrollTo({ top: Math.max(0, targetTop), behavior: 'smooth' });
     const parentSection = el.closest('section') || el;
     replaySectionTitle(parentSection);
   }
 
-  navDropdown?.addEventListener('mouseenter', () => {
-    menuOpenScrollY = window.scrollY;
+  navDropdowns.forEach((dd) => {
+    const trigger = dd.querySelector('.nav-drop-trigger');
+    dd.addEventListener('mouseenter', () => {
+      menuOpenScrollY = window.scrollY;
+    });
+    dd.addEventListener('mouseleave', () => {
+      dd.classList.remove('scroll-dismissed');
+    });
+    trigger?.addEventListener('click', (e) => {
+      e.stopPropagation();
+      dd.classList.remove('scroll-dismissed');
+      const willOpen = !dd.classList.contains('open');
+      navDropdowns.forEach((other) => {
+        if (other !== dd) {
+          other.classList.remove('open');
+          other.querySelector('.nav-drop-trigger')?.setAttribute('aria-expanded', 'false');
+        }
+      });
+      dd.classList.toggle('open', willOpen);
+      trigger.setAttribute('aria-expanded', String(willOpen));
+      if (willOpen) menuOpenScrollY = window.scrollY;
+    });
   });
 
-  navDropdown?.addEventListener('mouseleave', () => {
-    navDropdown.classList.remove('scroll-dismissed');
-  });
-
-  navDropBtn?.addEventListener('click', (e) => {
-    e.stopPropagation();
-    navDropdown.classList.remove('scroll-dismissed');
-    const isOpen = navDropdown.classList.toggle('open');
-    navDropBtn.setAttribute('aria-expanded', String(isOpen));
-    if (isOpen) menuOpenScrollY = window.scrollY;
-  });
-
-  mobileBuildBtn?.addEventListener('click', () => {
-    const isOpen = mobileBuildWrap.classList.toggle('open');
-    mobileBuildBtn.setAttribute('aria-expanded', String(isOpen));
-    if (isOpen) menuOpenScrollY = window.scrollY;
+  mobileSubmenus.forEach((sub) => {
+    const trigger = sub.querySelector('.mobile-sub-trigger');
+    trigger?.addEventListener('click', () => {
+      const isOpen = sub.classList.toggle('open');
+      trigger.setAttribute('aria-expanded', String(isOpen));
+      if (isOpen) menuOpenScrollY = window.scrollY;
+    });
   });
 
   document.addEventListener('click', (e) => {
-    if (navDropdown && !navDropdown.contains(e.target)) {
-      navDropdown.classList.remove('open');
-      navDropBtn?.setAttribute('aria-expanded', 'false');
-    }
+    navDropdowns.forEach((dd) => {
+      if (!dd.contains(e.target)) {
+        dd.classList.remove('open');
+        dd.querySelector('.nav-drop-trigger')?.setAttribute('aria-expanded', 'false');
+      }
+    });
     if (
       mobileDrawer?.classList.contains('open') &&
       !mobileDrawer.contains(e.target) &&
@@ -114,9 +130,12 @@
       const target = document.querySelector(id);
       if (target) {
         e.preventDefault();
+        target.closest('.reveal')?.classList.add('visible');
         scrollToElement(target);
-        if (anchor.dataset.buildTarget) {
-          document.querySelectorAll('.build-card.is-highlighted').forEach((c) => c.classList.remove('is-highlighted'));
+        if (anchor.dataset.buildTarget || anchor.dataset.highlightTarget) {
+          document.querySelectorAll('.build-card.is-highlighted, .tech-skills-card.is-highlighted').forEach((c) => {
+            c.classList.remove('is-highlighted');
+          });
           target.classList.add('is-highlighted');
           setTimeout(() => target.classList.remove('is-highlighted'), 1800);
         }
@@ -158,9 +177,11 @@
     mobileBtn.setAttribute('aria-expanded', String(open));
     if (open) {
       menuOpenScrollY = window.scrollY;
-    } else if (mobileBuildWrap?.classList.contains('open')) {
-      mobileBuildWrap.classList.remove('open');
-      mobileBuildBtn?.setAttribute('aria-expanded', 'false');
+    } else {
+      mobileSubmenus.forEach((sub) => {
+        sub.classList.remove('open');
+        sub.querySelector('.mobile-sub-trigger')?.setAttribute('aria-expanded', 'false');
+      });
     }
   });
 

@@ -146,7 +146,7 @@
     return {
       role: 'bot',
       text:
-        "Hello! I'm the **VAVA Harmonic Labs** Studio Assistant for **G. Sakthivel** (15+ years in Visual, Presentation, Print & Web App design from Karaikal, India).\n\nHow can I help you today? (நீங்கள் தமிழிலும் பேசலாம்!)",
+        "Hello! I'm the **VAVA Harmonic Labs** Studio Assistant for **G. Sakthivel** (19+ years total experience including Freelance experiences in Visual, Presentation, Print & Web App design from Karaikal, India).\n\nHow can I help you today? (நீங்கள் தமிழிலும் பேசலாம்!)",
       chips: STARTERS,
     };
   }
@@ -284,17 +284,32 @@
           };
     }
 
-    // Experience / About / Career
-    if (/(experience|about|background|career|who|prezent|williams|rrd|pioneer|karaikal|அனுபவம்|யார்)/.test(q)) {
+    // Technical Skills / Software Stack
+    if (/(technical skill|skill|tool|software|illustrator|photoshop|indesign|after\s*effects|acrobat|powerpoint|figma|canva|adobe xd|antigravity|claude|திறன்)/.test(q)) {
       return ta
         ? {
             text:
-              '**G. Sakthivel** — நிறுவனர், VAVA Harmonic Labs (காரைக்கால், புதுச்சேரி).\n- **அனுபவம்:** Visual, Graphic, Presentation, Brand Identity, Multilingual Typesetting மற்றும் Pre-press Print Production துறைகளில் **15+ ஆண்டுகள்**.\n- **பணி அனுபவம்:** Prezent AI (Visual Specialist), Williams Lea Tag, RRD மற்றும் Pioneer Multilingual Pte (சிங்கப்பூர்).',
+              '**G. Sakthivel — Technical Skills:**\n- **Design & Print:** Adobe Illustrator, Adobe Photoshop, Adobe InDesign, Adobe After Effects, Adobe Acrobat Form Build, Adobe XD\n- **Presentations & UI:** PowerPoint 360, Figma, Canva\n- **AI Tools:** Google Antigravity, Claude',
             chips: ['Explore Services', 'Get a Project Quote'],
           }
         : {
             text:
-              '**G. Sakthivel** is the Founder of **VAVA Harmonic Labs** (Karaikal, Puducherry, India).\n- **Experience:** **15+ years** across Visual & Graphic Design, Executive Presentations, Brand Identity Consistency, Multilingual Typesetting & Pre-press Print Production.\n- **Career Background:** **Prezent AI** (Visual Specialist) → **Williams Lea Tag** → **RRD** → **Pioneer Multilingual Pte** (Singapore).',
+              '**Technical Skills & Tools:**\n- **Design & Print:** Adobe Illustrator, Adobe Photoshop, Adobe InDesign, Adobe After Effects, Adobe Acrobat Form Build, Adobe XD\n- **Presentations & UI:** PowerPoint 360, Figma, Canva\n- **AI Tools:** Google Antigravity, Claude',
+            chips: ['Explore Services', 'Get a Project Quote'],
+          };
+    }
+
+    // Experience / About / Career
+    if (/(experience|total experience|how many years|about|background|career|who|prezent|williams|rrd|pioneer|karaikal|freelance|அனுபவம்|எத்தனை வருடம்|யார்)/.test(q)) {
+      return ta
+        ? {
+            text:
+              '**G. Sakthivel** — நிறுவனர், VAVA Harmonic Labs (காரைக்கால், புதுச்சேரி).\n- **மொத்த அனுபவம்:** Freelance அனுபவங்கள் உட்பட **19+ ஆண்டுகள்** (Visual, Graphic, Presentation, Brand Identity, Multilingual Typesetting மற்றும் Pre-press Print Production).\n- **பணி அனுபவம்:** Prezent AI (Visual Specialist), Williams Lea Tag, RRD மற்றும் Pioneer Multilingual Pte (சிங்கப்பூர்).',
+            chips: ['Explore Services', 'Get a Project Quote'],
+          }
+        : {
+            text:
+              '**G. Sakthivel** is the Founder of **VAVA Harmonic Labs** (Karaikal, Puducherry, India).\n- **Total Experience:** **19+ years including Freelance experiences** across Visual & Graphic Design, Executive Presentations, Brand Identity Consistency, Multilingual Typesetting & Pre-press Print Production.\n- **Career Background:** **Prezent AI** (Visual Specialist) → **Williams Lea Tag** → **RRD** → **Pioneer Multilingual Pte** (Singapore).',
             chips: ['Explore Services', 'View Portfolio Projects', 'Get a Project Quote'],
           };
     }
@@ -311,12 +326,12 @@
     return ta
       ? {
           text:
-            'வணக்கம்! **VAVA Harmonic Labs** சேவைகள், 15+ ஆண்டு அனுபவம், நேரலை தமிழ் செயலிகள் அல்லது புதிய ப்ராஜெக்ட் மதிப்பீடு பற்றி என்னிடம் கேட்கலாம்.',
+            'வணக்கம்! **VAVA Harmonic Labs** சேவைகள், 19+ ஆண்டு அனுபவம் (Freelance உட்பட), நேரலை தமிழ் செயலிகள் அல்லது புதிய ப்ராஜெக்ட் மதிப்பீடு பற்றி என்னிடம் கேட்கலாம்.',
           chips: STARTERS,
         }
       : {
           text:
-            "I can share details on Sakthivel's **15+ years** of design experience, **VAVA Harmonic Labs** services, live apps, or help prepare a custom project quote.\n\nDirect email: **vavaharmonic@gmail.com**",
+            "I can share details on Sakthivel's **19+ years** of experience (including Freelance experiences), **VAVA Harmonic Labs** services, live apps, or help prepare a custom project quote.\n\nDirect email: **vavaharmonic@gmail.com**",
           chips: STARTERS,
         };
   }

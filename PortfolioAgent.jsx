@@ -235,7 +235,7 @@ export default function PortfolioAgent({ config = {} }) {
   const [messages, setMessages] = useState([
     {
       role: 'bot',
-      text: "Hello! I'm the **VAVA Harmonic Labs** Studio Assistant for **G. Sakthivel** (15+ years in Visual, Presentation, Print & Web App design from Karaikal, India).\n\nHow can I help you today? (நீங்கள் தமிழிலும் பேசலாம்!)",
+      text: "Hello! I'm the **VAVA Harmonic Labs** Studio Assistant for **G. Sakthivel** (19+ years total experience including Freelance experiences in Visual, Presentation, Print & Web App design from Karaikal, India).\n\nHow can I help you today? (நீங்கள் தமிழிலும் பேசலாம்!)",
       chips: STARTERS,
     },
   ]);
@@ -349,8 +349,15 @@ export default function PortfolioAgent({ config = {} }) {
       };
     }
 
+    if (/(technical skill|skill|tool|software|illustrator|photoshop|indesign|after\s*effects|acrobat|powerpoint|figma|canva|adobe xd|antigravity|claude|திறன்)/.test(q)) {
+      return {
+        text: '**Technical Skills & Tools:**\n- **Design & Print:** Adobe Illustrator, Adobe Photoshop, Adobe InDesign, Adobe After Effects, Adobe Acrobat Form Build, Adobe XD\n- **Presentations & UI:** PowerPoint 360, Figma, Canva\n- **AI Tools:** Google Antigravity, Claude',
+        chips: ['Explore Services', 'Get a Project Quote'],
+      };
+    }
+
     return {
-      text: '**G. Sakthivel** (Founder, VAVA Harmonic Labs · Karaikal, India) brings **15+ years** of experience across **Prezent AI**, **Williams Lea Tag**, **RRD**, and **Pioneer Multilingual Pte (Singapore)**.\n\nContact: **vavaharmonic@gmail.com**',
+      text: '**G. Sakthivel** (Founder, VAVA Harmonic Labs · Karaikal, India) brings **19+ years total experience including Freelance experiences** across **Prezent AI**, **Williams Lea Tag**, **RRD**, and **Pioneer Multilingual Pte (Singapore)**.\n\nContact: **vavaharmonic@gmail.com**',
       chips: STARTERS,
     };
   }
