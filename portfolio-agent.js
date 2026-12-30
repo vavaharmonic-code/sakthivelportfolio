@@ -470,16 +470,16 @@
     }
 
     // Portfolio Projects
-    if (/(portfolio|project|app|work|demo|sample|கதை|இசை|சித்திரை|நாட்காட்டி|ப்ராஜெக்ட்)/.test(q)) {
+    if (/(portfolio|project|app|work|demo|sample|physics|arcade|கதை|இசை|சித்திரை|நாட்காட்டி|ப்ராஜெக்ட்)/.test(q)) {
       return ta
         ? {
             text:
-              'சக்திவேலின் முக்கிய நேரலை செயலிகள் (Live Apps):\n- **கதை உலகம்** (https://kathaiulagam.vercel.app/) — தமிழ் கதை PWA செயலி\n- **தமிழ் இசை மழை** (https://tamilisaimazhai.vercel.app/) — தமிழ் இசை இணைய செயலி\n- **சித்திரை தமிழ் நாட்காட்டி** (https://sithiraitamilcalendar.ai.studio/) — 2027 தமிழ் நாட்காட்டி மற்றும் பயன்பாட்டு செயலி',
+              'சக்திவேலின் முக்கிய நேரலை செயலிகள் (Live Apps):\n- **கதை உலகம்** (https://kathaiulagam.vercel.app/) — தமிழ் கதை PWA செயலி\n- **தமிழ் இசை மழை** (https://tamilisaimazhai.vercel.app/) — தமிழ் இசை இணைய செயலி\n- **சித்திரை தமிழ் நாட்காட்டி** (https://sithiraitamilcalendar.ai.studio/) — தமிழ் நாட்காட்டி மற்றும் பயன்பாட்டு செயலி\n- **Physics Ground** (https://physicsground.vercel.app/) — 30-in-1 Physics Arcade & Sandbox Labs PWA',
             chips: ['Explore Services', 'Get a Project Quote'],
           }
         : {
             text:
-              'Featured Apps & Builds by G. Sakthivel:\n- **கதை உலகம்** — https://kathaiulagam.vercel.app/ (Tamil storytelling PWA)\n- **தமிழ் இசை மழை** — https://tamilisaimazhai.vercel.app/ (Tamil music web app)\n- **சித்திரை தமிழ் நாட்காட்டி** — https://sithiraitamilcalendar.ai.studio/ (Upcoming 2027 Tamil calendar & utility app)',
+              'Featured Apps & Builds by G. Sakthivel:\n- **கதை உலகம்** — https://kathaiulagam.vercel.app/ (Tamil storytelling PWA)\n- **தமிழ் இசை மழை** — https://tamilisaimazhai.vercel.app/ (Tamil music web app)\n- **சித்திரை தமிழ் நாட்காட்டி** — https://sithiraitamilcalendar.ai.studio/ (Tamil calendar & utility app)\n- **Physics Ground** — https://physicsground.vercel.app/ (30-in-1 interactive physics arcade & sandbox labs PWA)',
             chips: ['Explore Services', 'Get a Project Quote'],
           };
     }

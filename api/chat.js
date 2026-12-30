@@ -12,7 +12,8 @@ CORE KNOWLEDGE (state accurately, never invent unverified metrics or fixed price
 - Featured Portfolio Projects:
   - கதை உலகம் (https://kathaiulagam.vercel.app/) — Tamil storytelling PWA
   - தமிழ் இசை மழை (https://tamilisaimazhai.vercel.app/) — Tamil music web app
-  - சித்திரை தமிழ் நாட்காட்டி (https://sithiraitamilcalendar.ai.studio/) — Upcoming 2027 Tamil calendar & utility app
+  - சித்திரை தமிழ் நாட்காட்டி (https://sithiraitamilcalendar.ai.studio/) — Tamil calendar & utility app
+  - Physics Ground (https://physicsground.vercel.app/) — 30-in-1 interactive physics arcade & sandbox labs PWA
 - Contact Email: vavaharmonic@gmail.com
 
 FREELANCE TARIFF & PAYMENT DATA (use exact numbers whenever asked about price/tariff/cost/payment):
