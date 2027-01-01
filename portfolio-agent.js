@@ -474,12 +474,12 @@
       return ta
         ? {
             text:
-              'சக்திவேலின் முக்கிய நேரலை செயலிகள் (Live Apps):\n- **கதை உலகம்** (https://kathaiulagam.vercel.app/) — தமிழ் கதை PWA செயலி\n- **தமிழ் இசை மழை** (https://tamilisaimazhai.vercel.app/) — தமிழ் இசை இணைய செயலி\n- **சித்திரை தமிழ் நாட்காட்டி** (https://sithiraitamilcalendar.ai.studio/) — தமிழ் நாட்காட்டி மற்றும் பயன்பாட்டு செயலி\n- **Physics Ground** (https://physicsground.vercel.app/) — 30-in-1 Physics Arcade & Sandbox Labs PWA',
+              'சக்திவேலின் முக்கிய நேரலை செயலிகள் (Live Apps — 2027):\n- **சித்திரை தமிழ் நாட்காட்டி 2027** (https://sithiraitamilcalendar.ai.studio/) — 2027 பஞ்சாங்கம், ராசி பலன், ஜாதகம் ஸ்கேன், திருமணப் பொருத்தம் & AI உதவியாளர்\n- **கதை உலகம்** (https://kathaiulagam.vercel.app/) — தமிழ் கதைகள் மற்றும் வாசிப்பு PWA செயலி\n- **இசை மழை** (https://tamilisaimazhai.vercel.app/) — 1,450+ பாடல்கள், AI Agent & ஆஃப்லைன் தமிழ் இசை பிளேயர்\n- **Physics Ground** (https://physicsground.vercel.app/) — 30-in-1 Physics Arcade & Sandbox Labs PWA',
             chips: ['Explore Services', 'Get a Project Quote'],
           }
         : {
             text:
-              'Featured Apps & Builds by G. Sakthivel:\n- **கதை உலகம்** — https://kathaiulagam.vercel.app/ (Tamil storytelling PWA)\n- **தமிழ் இசை மழை** — https://tamilisaimazhai.vercel.app/ (Tamil music web app)\n- **சித்திரை தமிழ் நாட்காட்டி** — https://sithiraitamilcalendar.ai.studio/ (Tamil calendar & utility app)\n- **Physics Ground** — https://physicsground.vercel.app/ (30-in-1 interactive physics arcade & sandbox labs PWA)',
+              'Featured Live Apps by G. Sakthivel:\n- **சித்திரை தமிழ் நாட்காட்டி 2027** — https://sithiraitamilcalendar.ai.studio/ (2027 Tamil Panchangam, Jathagam Scan, Porutham & AI Assistant)\n- **கதை உலகம்** — https://kathaiulagam.vercel.app/ (Tamil stories & editorial reading hub PWA)\n- **இசை மழை (Isai Mazhai)** — https://tamilisaimazhai.vercel.app/ (1,450+ tracks, offline/Drive Tamil player, AI Agent & Ragam studio)\n- **Physics Ground** — https://physicsground.vercel.app/ (30-in-1 physics arcade, 1,605 stars & Sandbox Labs PWA)',
             chips: ['Explore Services', 'Get a Project Quote'],
           };
     }

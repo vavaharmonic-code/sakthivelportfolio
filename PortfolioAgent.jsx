@@ -426,7 +426,7 @@ export default function PortfolioAgent({ config = {} }) {
 
     if (/(portfolio|project|app|work|physics|arcade|கதை|இசை|சித்திரை)/.test(q)) {
       return {
-        text: 'Featured Apps by G. Sakthivel:\n- **கதை உலகம்** (https://kathaiulagam.vercel.app/) — Tamil storytelling PWA\n- **தமிழ் இசை மழை** (https://tamilisaimazhai.vercel.app/) — Tamil music web app\n- **சித்திரை தமிழ் நாட்காட்டி** (https://sithiraitamilcalendar.ai.studio/) — Tamil calendar & utility app\n- **Physics Ground** (https://physicsground.vercel.app/) — 30-in-1 Physics Arcade & Sandbox Labs PWA',
+        text: 'Featured Live Apps by G. Sakthivel:\n- **சித்திரை தமிழ் நாட்காட்டி 2027** (https://sithiraitamilcalendar.ai.studio/) — 2027 Tamil Panchangam, Jathagam Scan & AI Assistant\n- **கதை உலகம்** (https://kathaiulagam.vercel.app/) — Tamil stories & reading hub PWA\n- **இசை மழை (Isai Mazhai)** (https://tamilisaimazhai.vercel.app/) — 1,450+ tracks offline Tamil audio player, AI Agent & Ragam studio\n- **Physics Ground** (https://physicsground.vercel.app/) — 30-in-1 Physics Arcade & Sandbox Labs PWA',
         chips: ['Explore Services', 'Get a Project Quote'],
       };
     }
