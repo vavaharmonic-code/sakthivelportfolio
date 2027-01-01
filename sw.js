@@ -1,11 +1,11 @@
-const CACHE_NAME = 'sakthivel-portfolio-v1';
+const CACHE_NAME = 'sakthivel-portfolio-v3';
 const SHELL_ASSETS = [
   '/',
   '/index.html',
-  '/styles.css',
-  '/script.js',
-  '/portfolio-agent.css',
-  '/portfolio-agent.js',
+  '/styles.css?v=20270101',
+  '/script.js?v=20270101',
+  '/portfolio-agent.css?v=20270101',
+  '/portfolio-agent.js?v=20270101',
   '/manifest.webmanifest',
   '/assets/profile.jpg?v=2',
   '/assets/app-icon-192.png',
@@ -37,8 +37,15 @@ self.addEventListener('fetch', (event) => {
   const url = new URL(req.url);
   if (url.origin !== self.location.origin || url.pathname.startsWith('/api/')) return;
 
+  const isHtmlOrCode =
+    req.mode === 'navigate' ||
+    url.pathname === '/' ||
+    url.pathname.endsWith('.html') ||
+    url.pathname.endsWith('.css') ||
+    url.pathname.endsWith('.js');
+
   event.respondWith(
-    fetch(req)
+    fetch(req, isHtmlOrCode ? { cache: 'no-cache' } : undefined)
       .then((res) => {
         if (res && res.status === 200) {
           const clone = res.clone();
